@@ -95,7 +95,7 @@ B 不得冒充 A。允许提出 C/D 等更优路线。
 
 ### 7.1 目录归属（2026-11-28 规范化）
 
-- 全量目录说明见根目录 `README.md`；本节只列**最容易踩的硬约束**。
+- 全量目录说明见 `docs/目录规范.md`（根目录 `README.md` 已改为面向外部访客的对外版，不含维护约定）；本节只列**最容易踩的硬约束**。
 - `eel/X176_Freedom_1_8_41_WarmBody_Maintain.txt` 是 EEL 源，被 6 处代码引用：`android/build_java.ps1`、`android/m1/{host,eel2cpp,stress_variant,selftest_ref}.py`、`tools/test/x176_verify.py`。移动它必须同步改这 6 处，并跑 `python android\m1\eel2cpp.py` 冒烟。
 - `tools/x176_eel_tools.py` 是转译器运行时依赖，路径在 `android/m1/` 中硬编码。
 - `llvmbuild/` 含 CMake 绝对路径缓存，禁止移动或改名。
