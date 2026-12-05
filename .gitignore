@@ -51,6 +51,9 @@
 !/docs/
 !/scripts/
 
+# ---- 对外文档（面向第三方访客，与根目录维护用 README 分开放）----
+!/public/
+
 # ---- 单文件工具 ----
 !/toolbox/
 /toolbox/*
