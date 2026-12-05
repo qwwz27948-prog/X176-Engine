@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纸质：Lora（西文）+ Noto Serif SC（中文）合并的单一字族 400/600/700 -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/lora_paper_regular"
+        android:fontStyle="normal"
+        android:fontWeight="400" />
+    <font
+        android:font="@font/lora_paper_semibold"
+        android:fontStyle="normal"
+        android:fontWeight="600" />
+    <font
+        android:font="@font/lora_paper_bold"
+        android:fontStyle="normal"
+        android:fontWeight="700" />
+</font-family>

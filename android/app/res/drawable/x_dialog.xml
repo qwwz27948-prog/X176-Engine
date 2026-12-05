@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 普通对话框（动作菜单/确认框）的浮动纸面面板 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/x_surface" />
+    <corners android:radius="6dp" />
+    <stroke
+        android:width="1dp"
+        android:color="?attr/x_stroke" />
+</shape>

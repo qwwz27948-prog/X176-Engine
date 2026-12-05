@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 给 View.setTag(id, animator) 用，避免和业务 tag 冲突 -->
+    <item name="x_tag_anim" type="id" />
+    <item name="x_tag_value" type="id" />
+    <item name="card_error" type="id" />
+    <item name="tv_err_reason" type="id" />
+    <item name="btn_err_retry" type="id" />
+    <item name="btn_err_copy" type="id" />
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书页工程主题小样：旧纸 → 工程橙 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#FFF6EEDC"
+        android:centerColor="#FFDCCBB0"
+        android:endColor="#FFC96442" />
+    <corners android:radius="10dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#FFC96442" />
+</shape>

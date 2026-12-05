@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paper 开关轨道：未选中细线框，选中墨色实底 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_text" />
+            <corners android:radius="@dimen/x_pill" />
+            <size
+                android:width="40dp"
+                android:height="22dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="@dimen/x_pill" />
+            <stroke
+                android:width="1dp"
+                android:color="?attr/x_stroke" />
+            <size
+                android:width="40dp"
+                android:height="22dp" />
+        </shape>
+    </item>
+</selector>

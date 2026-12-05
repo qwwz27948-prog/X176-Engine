@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paper 设置行：选中时只留 2dp 左橙线 + 极浅纸色，不包圆角描边 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/x_ripple">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <layer-list>
+                    <item>
+                        <shape android:shape="rectangle">
+                            <solid android:color="?attr/x_chip" />
+                        </shape>
+                    </item>
+                    <item
+                        android:width="2dp"
+                        android:gravity="left">
+                        <shape android:shape="rectangle">
+                            <solid android:color="?attr/x_accent" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

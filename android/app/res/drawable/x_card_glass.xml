@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    玻璃卡图层：底色 + 顶部 8% 白渐变 + 1dp 内描边 + 底边 1dp 暗边。
+    由 GlassCardDrawable 绘制（构造参数读 token，draw 内零分配）。
+-->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    class="com.x176.engine.GlassCardDrawable" />

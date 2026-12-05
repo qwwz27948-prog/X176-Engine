@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    设置页信息架构：三组（引擎 / 外观 / 高级）
+      组间 18dp；组内行间距 0，行与行之间 1dp 分隔线，最后一行无分隔线
+      组标题 9.5sp + 一行说明副标题
+      行右侧统一：chevron（可进入）或当前值文本
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/x_screen">
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/x_pad_page"
+            android:paddingTop="@dimen/x_pad_page_top_settings"
+            android:paddingEnd="@dimen/x_pad_page"
+            android:paddingBottom="@dimen/x_pad_page_bottom">
+
+            <!-- 头部 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tv_settings_title"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/settings_title"
+                    android:textColor="?attr/x_text"
+                    android:textSize="@dimen/x_ts_title_page"
+                    android:textStyle="bold" />
+
+                <Button
+                    android:id="@+id/btn_back"
+                    style="@style/X.Widget.Ghost"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/x_hit_min"
+                    android:contentDescription="@string/btn_back"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/btn_back"
+                    android:textSize="@dimen/x_ts_meta" />
+            </LinearLayout>
+
+            <!-- ══════════ 组 1 · 引擎 ══════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/group_engine"
+                android:textAppearance="@style/X.Text.Section" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/group_engine_sub"
+                android:textColor="?attr/x_text_3"
+                android:textSize="@dimen/x_ts_hint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/x_card_bg"
+                android:elevation="@dimen/x_el_2"
+                android:orientation="vertical">
+
+                <!-- 模式行 1 -->
+                <LinearLayout
+                    android:id="@+id/row_mode_full"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/mode_full"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:id="@+id/dot_mode_full"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/x_mode_dot" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/mode_full"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <TextView
+                        android:id="@+id/val_mode_full"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/value_default"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <!-- 模式行 2 -->
+                <LinearLayout
+                    android:id="@+id/row_mode_bypass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/mode_bypass"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:id="@+id/dot_mode_bypass"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/x_mode_dot" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/mode_bypass"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <TextView
+                        android:id="@+id/val_mode_bypass"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/value_default"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <!-- 模式行 3 -->
+                <LinearLayout
+                    android:id="@+id/row_mode_tone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/mode_tone"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:id="@+id/dot_mode_tone"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/x_mode_dot" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/mode_tone"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <TextView
+                        android:id="@+id/val_mode_tone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/value_default"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <!-- 保守缓冲 -->
+                <LinearLayout
+                    android:id="@+id/row_safebuf"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/opt_safebuf_short"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/opt_safebuf_short"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <Switch
+                        android:id="@+id/cb_safebuf"
+                        style="?attr/x_switch_style"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/opt_safebuf_short"
+                        android:minHeight="@dimen/x_hit_min" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <!-- 一次性授权：DUMP + PROJECT_MEDIA，运行期不再依赖 Shizuku -->
+                <LinearLayout
+                    android:id="@+id/row_shizuku"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/auth_title"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/auth_title"
+                            android:textColor="?attr/x_text"
+                            android:textSize="@dimen/x_ts_label" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/auth_desc"
+                            android:textColor="?attr/x_text_3"
+                            android:textSize="@dimen/x_ts_hint" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_auth_val"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:text="检查中"
+                        android:textColor="?attr/x_text_2"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <!-- 耳机拔出自动暂停（组内最后一行，无分隔线） -->
+                <LinearLayout
+                    android:id="@+id/row_pause_unplug"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/pause_on_unplug"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/pause_on_unplug"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <Switch
+                        android:id="@+id/cb_pause_unplug"
+                        style="?attr/x_switch_style"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/pause_on_unplug"
+                        android:minHeight="@dimen/x_hit_min" />
+                </LinearLayout>
+
+                <!-- 切歌提速：通知使用权（用户可自行授予，不需要 adb） -->
+                <LinearLayout
+                    android:id="@+id/row_mediawatch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/mediawatch_title"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/mediawatch_title"
+                            android:textColor="?attr/x_text"
+                            android:textSize="@dimen/x_ts_label" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/mediawatch_desc"
+                            android:textColor="?attr/x_text_3"
+                            android:textSize="@dimen/x_ts_hint" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_mediawatch_val"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════ 组 2 · 外观 ══════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/group_look"
+                android:textAppearance="@style/X.Text.Section" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/group_look_sub"
+                android:textColor="?attr/x_text_3"
+                android:textSize="@dimen/x_ts_hint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/x_card_bg"
+                android:elevation="@dimen/x_el_2"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:id="@+id/row_theme_night"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/theme_night"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:layout_width="@dimen/x_ico_md"
+                        android:layout_height="@dimen/x_ico_md"
+                        android:background="@drawable/x_swatch_night" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_night"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <View
+                        android:id="@+id/tick_night"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/x_tick" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <LinearLayout
+                    android:id="@+id/row_theme_twilight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/theme_twilight"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:layout_width="@dimen/x_ico_md"
+                        android:layout_height="@dimen/x_ico_md"
+                        android:background="@drawable/x_swatch_twilight" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_twilight"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <View
+                        android:id="@+id/tick_twilight"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/x_tick" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <LinearLayout
+                    android:id="@+id/row_theme_book"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/theme_book"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:layout_width="@dimen/x_ico_md"
+                        android:layout_height="@dimen/x_ico_md"
+                        android:background="@drawable/x_swatch_book" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_book"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <View
+                        android:id="@+id/tick_book"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/x_tick" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/x_hairline"
+                    android:background="?attr/x_stroke" />
+
+                <LinearLayout
+                    android:id="@+id/row_theme_paper"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/x_mode_row_bg"
+                    android:clickable="true"
+                    android:contentDescription="@string/theme_paper"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:minHeight="@dimen/x_hit_min"
+                    android:orientation="horizontal"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp">
+
+                    <View
+                        android:layout_width="@dimen/x_ico_md"
+                        android:layout_height="@dimen/x_ico_md"
+                        android:background="@drawable/x_swatch_paper" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:text="@string/theme_paper"
+                        android:textColor="?attr/x_text"
+                        android:textSize="@dimen/x_ts_label" />
+
+                    <View
+                        android:id="@+id/tick_paper"
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:background="@drawable/x_tick" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ══════════ 组 3 · 高级 ══════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/group_advanced"
+                android:textAppearance="@style/X.Text.Section" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/group_advanced_sub"
+                android:textColor="?attr/x_text_3"
+                android:textSize="@dimen/x_ts_hint" />
+
+            <TextView
+                android:id="@+id/tv_env"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/x_card_bg"
+                android:elevation="@dimen/x_el_2"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp"
+                android:textAppearance="@style/X.Text.Mono" />
+
+            <!-- ══════════ 组 4 · 体验 ══════════ -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/group_feel"
+                android:textAppearance="@style/X.Text.Section" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/group_feel_sub"
+                android:textColor="?attr/x_text_3"
+                android:textSize="@dimen/x_ts_hint" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="?attr/x_card_bg"
+                android:elevation="@dimen/x_el_2"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="4dp"
+                    android:text="@string/haptic_level"
+                    android:textColor="?attr/x_text"
+                    android:textSize="@dimen/x_ts_label" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/chip_haptic_light"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="?attr/x_chip_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/haptic_light"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="@dimen/x_hit_min"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="@string/haptic_light"
+                        android:textColor="?attr/x_text_2"
+                        android:textSize="@dimen/x_ts_meta" />
+
+                    <TextView
+                        android:id="@+id/chip_haptic_normal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="?attr/x_chip_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/haptic_normal"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="@dimen/x_hit_min"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="@string/haptic_normal"
+                        android:textColor="?attr/x_text_2"
+                        android:textSize="@dimen/x_ts_meta" />
+
+                    <TextView
+                        android:id="@+id/chip_haptic_strong"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:background="?attr/x_chip_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/haptic_strong"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:minHeight="@dimen/x_hit_min"
+                        android:paddingTop="12dp"
+                        android:paddingBottom="12dp"
+                        android:text="@string/haptic_strong"
+                        android:textColor="?attr/x_text_2"
+                        android:textSize="@dimen/x_ts_meta" />
+                </LinearLayout>
+            </LinearLayout>
+            <!-- 显示帧率 -->
+            <LinearLayout
+                android:id="@+id/row_show_fps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="?attr/x_card_ripple_bg"
+                android:clickable="true"
+                android:contentDescription="@string/show_fps"
+                android:elevation="@dimen/x_el_2"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/x_hit_min"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/show_fps"
+                    android:textColor="?attr/x_text"
+                    android:textSize="@dimen/x_ts_label" />
+
+                <Switch
+                    android:id="@+id/cb_show_fps"
+                    style="?attr/x_switch_style"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/show_fps"
+                    android:minHeight="@dimen/x_hit_min" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_presets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="?attr/x_card_ripple_bg"
+                android:clickable="true"
+                android:contentDescription="@string/presets_manage"
+                android:elevation="@dimen/x_el_2"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/x_hit_min"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/presets_manage"
+                    android:textColor="?attr/x_text"
+                    android:textSize="@dimen/x_ts_label" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron"
+                    android:tint="?attr/x_text_3" />
+            </LinearLayout>
+            <!-- 关于 -->
+            <LinearLayout
+                android:id="@+id/row_about"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="?attr/x_card_ripple_bg"
+                android:clickable="true"
+                android:contentDescription="@string/about_title"
+                android:elevation="@dimen/x_el_2"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="@dimen/x_hit_min"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/about_title"
+                    android:textColor="?attr/x_text"
+                    android:textSize="@dimen/x_ts_label" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/tv_about_val"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="?attr/x_text_3"
+                    android:textSize="@dimen/x_ts_hint" />
+
+                <ImageView
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron"
+                    android:tint="?attr/x_text_3" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

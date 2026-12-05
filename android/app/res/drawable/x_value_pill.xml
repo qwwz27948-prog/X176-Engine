@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 调音行右侧的数值胶囊（无描边） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/x_chip" />
+    <corners android:radius="@dimen/x_pill" />
+</shape>

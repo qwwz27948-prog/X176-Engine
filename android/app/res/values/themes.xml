@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    两套主题只做一件事：把令牌名映射到具体色值。
+    切换方式：SharedPreferences 存 theme → Activity.onCreate 里 setTheme → recreate。
+-->
+<resources>
+
+    <style name="X176.Base" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">?attr/x_bg</item>
+        <item name="android:colorAccent">?attr/x_accent</item>
+        <item name="android:colorControlActivated">?attr/x_accent</item>
+        <item name="android:colorControlHighlight">?attr/x_ripple</item>
+        <item name="android:colorForeground">?attr/x_text</item>
+        <item name="android:statusBarColor">?attr/x_bg</item>
+        <item name="android:navigationBarColor">?attr/x_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="x_track">@color/x_track</item>
+        <item name="x_control_bg">@color/x_control</item>
+        <item name="x_hero_card">@color/b_surface</item>
+        <item name="x_accent_text">@color/b_accent_2</item>
+        <item name="x_cta_fill">@color/b_accent</item>
+        <item name="x_ripple_cta">@color/b_ripple</item>
+        <item name="x_card_hairline">@color/x_hairline</item>
+        <item name="x_card_edge">@color/x_edge_dark</item>
+        <item name="x_card_gloss_top">@color/x_glass_top</item>
+        <item name="x_card_gloss_bottom">@color/x_glass_bottom</item>
+        <item name="x_glow_purple">@color/x_glow_purple</item>
+        <item name="x_glow_gold">@color/x_glow_gold</item>
+        <item name="x_glow_fade">@color/x_glow_fade</item>
+        <item name="x_screen_bg">@drawable/x_screen</item>
+        <item name="x_cta_bg">@drawable/ripple_primary</item>
+        <item name="x_card_bg">@drawable/x_card_glass</item>
+        <item name="x_card_ripple_bg">@drawable/ripple_card_glass</item>
+        <item name="x_hero_bg">@drawable/x_hero</item>
+        <item name="x_hero_on_bg">@drawable/x_hero_on</item>
+        <item name="x_node_bg">@drawable/x_node</item>
+        <item name="x_node_on_bg">@drawable/x_node_on</item>
+        <item name="x_pill_bg">@drawable/x_pill</item>
+        <item name="x_chip_bg">@drawable/x_chip</item>
+        <item name="x_icon_btn_bg">@drawable/ripple_icon_btn</item>
+        <item name="x_ghost_bg">@drawable/ripple_ghost</item>
+        <item name="x_meter_in_bg">@drawable/x_meter_in</item>
+        <item name="x_meter_out_bg">@drawable/x_meter_out</item>
+        <item name="x_header_rule">@drawable/x_header_rule_dark</item>
+        <item name="x_cta_running_bg">@drawable/ripple_btn_running</item>
+        <item name="x_cta_text_on">@color/b_text</item>
+        <item name="x_cta_text_off">@color/b_btn_text</item>
+        <item name="x_cta_icon">@color/b_btn_text</item>
+        <item name="x_seek_track">@drawable/x_seek_track</item>
+        <item name="x_seek_thumb">@drawable/x_seek_thumb</item>
+        <item name="x_switch_style">@style/X.Switch</item>
+        <item name="x_mode_row_bg">@drawable/x_mode_row</item>
+        <item name="x_value_bg">@drawable/x_value_pill</item>
+        <item name="x_dialog_bg">@drawable/x_dialog</item>
+        <item name="x_sheet_bg">@drawable/x_sheet_bg</item>
+        <item name="x_sheet_item_bg">@drawable/x_sheet_item</item>
+        <item name="x_sheet_item_on_bg">@drawable/x_sheet_item_on</item>
+        <item name="x_import_bg">@drawable/x_import_dashed</item>
+        <item name="x_script_ico_bg">@drawable/x_script_ico</item>
+        <item name="x_grip_bg">@drawable/x_grip</item>
+        <item name="x_nav_bg">@drawable/x_nav_violet</item>
+        <item name="x_nav_item_on">@drawable/x_nav_item_violet</item>
+    </style>
+
+    <!-- 方案 B：夜色紫（默认） -->
+    <style name="X176.Night" parent="X176.Base">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="x_screen_bg">@drawable/x_screen_night</item>
+        <item name="x_bg">@color/b_bg</item>
+        <item name="x_bg_deep">@color/b_bg_deep</item>
+        <item name="x_surface">@color/b_surface</item>
+        <item name="x_surface_2">@color/b_surface_2</item>
+        <item name="x_stroke">@color/b_stroke</item>
+        <item name="x_text">@color/b_text</item>
+        <item name="x_text_2">@color/b_text_2</item>
+        <item name="x_text_3">@color/b_text_3</item>
+        <item name="x_accent">@color/b_accent</item>
+        <item name="x_accent_2">@color/b_accent_2</item>
+        <item name="x_accent_deep">@color/b_accent_deep</item>
+        <item name="x_chip">@color/b_chip</item>
+        <item name="x_btn_text">@color/b_btn_text</item>
+        <item name="x_ripple">@color/b_ripple</item>
+        <item name="x_hero_a">@color/b_hero_a</item>
+        <item name="x_accent_22">@color/b_accent_22</item>
+        <item name="x_accent_26">@color/b_accent_26</item>
+        <item name="x_accent_34">@color/b_accent_34</item>
+        <item name="x_accent_46">@color/b_accent_46</item>
+        <item name="x_accent_52">@color/b_accent_52</item>
+        <item name="x_meter_in_a">@color/b_meter_in_a</item>
+        <item name="x_meter_in_b">@color/b_meter_in_b</item>
+        <item name="x_meter_out_a">@color/b_meter_out_a</item>
+        <item name="x_meter_out_b">@color/b_meter_out_b</item>
+    </style>
+
+    <!-- 方案 C：暮光紫 -->
+    <style name="X176.Twilight" parent="X176.Base">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="x_screen_bg">@drawable/x_screen_twilight</item>
+        <item name="x_accent_text">@color/c_accent_2</item>
+        <item name="x_cta_text_on">@color/c_text</item>
+        <item name="x_cta_text_off">@color/c_btn_text</item>
+        <item name="x_cta_icon">@color/c_btn_text</item>
+        <item name="x_bg">@color/c_bg</item>
+        <item name="x_bg_deep">@color/c_bg_deep</item>
+        <item name="x_surface">@color/c_surface</item>
+        <item name="x_surface_2">@color/c_surface_2</item>
+        <item name="x_stroke">@color/c_stroke</item>
+        <item name="x_text">@color/c_text</item>
+        <item name="x_text_2">@color/c_text_2</item>
+        <item name="x_text_3">@color/c_text_3</item>
+        <item name="x_accent">@color/c_accent</item>
+        <item name="x_accent_2">@color/c_accent_2</item>
+        <item name="x_accent_deep">@color/c_accent_deep</item>
+        <item name="x_chip">@color/c_chip</item>
+        <item name="x_btn_text">@color/c_btn_text</item>
+        <item name="x_ripple">@color/c_ripple</item>
+        <item name="x_hero_a">@color/c_hero_a</item>
+        <item name="x_accent_22">@color/c_accent_22</item>
+        <item name="x_accent_26">@color/c_accent_26</item>
+        <item name="x_accent_34">@color/c_accent_34</item>
+        <item name="x_accent_46">@color/c_accent_46</item>
+        <item name="x_accent_52">@color/c_accent_52</item>
+        <item name="x_meter_in_a">@color/c_meter_in_a</item>
+        <item name="x_meter_in_b">@color/c_meter_in_b</item>
+        <item name="x_meter_out_a">@color/c_meter_out_a</item>
+        <item name="x_meter_out_b">@color/c_meter_out_b</item>
+    </style>
+
+    <!-- 方案 E：书页工程（旧书页 / 深棕 / Claude 工程橙） -->
+    <style name="X176.Book" parent="X176.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">@font/lora_paper</item>
+        <item name="x_bg">@color/e_bg</item>
+        <item name="x_bg_deep">@color/e_bg_deep</item>
+        <item name="x_surface">@color/e_surface</item>
+        <item name="x_surface_2">@color/e_surface_2</item>
+        <item name="x_hero_card">@color/e_hero_card</item>
+        <item name="x_stroke">@color/e_stroke</item>
+        <item name="x_text">@color/e_text</item>
+        <item name="x_text_2">@color/e_text_2</item>
+        <item name="x_text_3">@color/e_text_3</item>
+        <item name="x_accent">@color/e_accent</item>
+        <item name="x_accent_2">@color/e_accent_2</item>
+        <item name="x_accent_deep">@color/e_accent_deep</item>
+        <item name="x_accent_text">@color/e_accent_deep</item>
+        <item name="x_chip">@color/e_chip</item>
+        <item name="x_btn_text">@color/e_btn_text</item>
+        <item name="x_ripple">@color/e_ripple</item>
+        <item name="x_ripple_cta">@color/e_ripple_cta</item>
+        <item name="x_hero_a">@color/e_hero_a</item>
+        <item name="x_accent_22">@color/e_accent_22</item>
+        <item name="x_accent_26">@color/e_accent_26</item>
+        <item name="x_accent_34">@color/e_accent_34</item>
+        <item name="x_accent_46">@color/e_accent_46</item>
+        <item name="x_accent_52">@color/e_accent_52</item>
+        <item name="x_meter_in_a">@color/e_meter_in_a</item>
+        <item name="x_meter_in_b">@color/e_meter_in_b</item>
+        <item name="x_meter_out_a">@color/e_meter_out_a</item>
+        <item name="x_meter_out_b">@color/e_meter_out_b</item>
+        <item name="x_track">@color/e_track</item>
+        <item name="x_control_bg">@color/e_control</item>
+        <item name="x_card_hairline">@color/e_card_hairline</item>
+        <item name="x_card_edge">@color/e_card_edge</item>
+        <item name="x_card_gloss_top">@color/e_gloss_top</item>
+        <item name="x_card_gloss_bottom">@color/e_gloss_bottom</item>
+        <item name="x_glow_purple">@color/e_glow</item>
+        <item name="x_glow_gold">@color/e_glow</item>
+        <item name="x_glow_fade">@color/e_glow_fade</item>
+        <item name="x_cta_fill">@color/e_cta</item>
+        <item name="x_screen_bg">@drawable/x_screen_book</item>
+        <item name="x_cta_bg">@drawable/ripple_primary_book</item>
+        <item name="x_card_bg">@drawable/x_card_book</item>
+        <item name="x_card_ripple_bg">@drawable/ripple_card_book</item>
+        <item name="x_hero_bg">@drawable/x_hero_book</item>
+        <item name="x_hero_on_bg">@drawable/x_hero_on_book</item>
+        <item name="x_node_bg">@drawable/x_node_paper</item>
+        <item name="x_node_on_bg">@drawable/x_node_on_paper</item>
+        <item name="x_pill_bg">@drawable/x_pill_paper</item>
+        <item name="x_chip_bg">@drawable/x_chip_paper</item>
+        <item name="x_icon_btn_bg">@drawable/ripple_icon_btn_paper</item>
+        <item name="x_ghost_bg">@drawable/ripple_ghost_paper</item>
+        <item name="x_meter_in_bg">@drawable/x_meter_in_paper</item>
+        <item name="x_meter_out_bg">@drawable/x_meter_out_paper</item>
+        <item name="x_header_rule">@drawable/x_header_rule_book</item>
+        <item name="x_cta_running_bg">@drawable/ripple_primary_book_running</item>
+        <item name="x_cta_text_on">@color/e_btn_text</item>
+        <item name="x_cta_text_off">@color/e_btn_text</item>
+        <item name="x_cta_icon">@color/e_btn_text</item>
+        <item name="x_seek_track">@drawable/x_seek_track_paper</item>
+        <item name="x_seek_thumb">@drawable/x_seek_thumb_paper</item>
+        <item name="x_switch_style">@style/X.Switch.Paper</item>
+        <item name="x_mode_row_bg">@drawable/x_mode_row_paper</item>
+        <item name="x_value_bg">@drawable/x_value_pill_paper</item>
+        <item name="x_dialog_bg">@drawable/x_dialog_book</item>
+        <item name="x_sheet_bg">@drawable/x_sheet_bg_book</item>
+        <item name="x_sheet_item_bg">@drawable/x_sheet_item_paper</item>
+        <item name="x_sheet_item_on_bg">@drawable/x_sheet_item_on_book</item>
+        <item name="x_import_bg">@drawable/x_import_book</item>
+        <item name="x_script_ico_bg">@drawable/x_script_ico_book</item>
+        <item name="x_grip_bg">@drawable/x_grip_book</item>
+        <item name="x_nav_bg">@drawable/x_nav_paper</item>
+        <item name="x_nav_item_on">@drawable/x_nav_item_paper</item>
+    </style>
+
+    <!-- 方案 P：纸页（骨白 / 青墨 / 冷调纸面） -->
+    <style name="X176.Paper" parent="X176.Base">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:fontFamily">@font/lora_paper</item>
+        <item name="x_bg">@color/p_bg</item>
+        <item name="x_bg_deep">@color/p_bg_deep</item>
+        <item name="x_surface">@color/p_surface</item>
+        <item name="x_surface_2">@color/p_surface_2</item>
+        <item name="x_hero_card">@color/p_hero_card</item>
+        <item name="x_stroke">@color/p_stroke</item>
+        <item name="x_text">@color/p_text</item>
+        <item name="x_text_2">@color/p_text_2</item>
+        <item name="x_text_3">@color/p_text_3</item>
+        <item name="x_accent">@color/p_accent</item>
+        <item name="x_accent_2">@color/p_accent_2</item>
+        <item name="x_accent_deep">@color/p_accent_deep</item>
+        <item name="x_accent_text">@color/p_accent_deep</item>
+        <item name="x_chip">@color/p_chip</item>
+        <item name="x_btn_text">@color/p_btn_text</item>
+        <item name="x_ripple">@color/p_ripple</item>
+        <item name="x_hero_a">@color/p_hero_a</item>
+        <item name="x_accent_22">@color/p_accent_22</item>
+        <item name="x_accent_26">@color/p_accent_26</item>
+        <item name="x_accent_34">@color/p_accent_34</item>
+        <item name="x_accent_46">@color/p_accent_46</item>
+        <item name="x_accent_52">@color/p_accent_52</item>
+        <item name="x_meter_in_a">@color/p_meter_in_a</item>
+        <item name="x_meter_in_b">@color/p_meter_in_b</item>
+        <item name="x_meter_out_a">@color/p_meter_out_a</item>
+        <item name="x_meter_out_b">@color/p_meter_out_b</item>
+        <item name="x_track">@color/p_track</item>
+        <item name="x_control_bg">@color/p_control</item>
+        <item name="x_card_hairline">@color/p_card_hairline</item>
+        <item name="x_card_edge">@color/p_card_edge</item>
+        <item name="x_card_gloss_top">@color/p_gloss_top</item>
+        <item name="x_card_gloss_bottom">@color/p_gloss_bottom</item>
+        <item name="x_glow_purple">@color/p_glow</item>
+        <item name="x_glow_gold">@color/p_glow_gold</item>
+        <item name="x_glow_fade">@color/p_glow_fade</item>
+        <item name="x_cta_fill">@color/p_cta</item>
+        <item name="x_ripple_cta">@color/p_ripple_cta</item>
+        <item name="x_screen_bg">@drawable/x_screen_paper</item>
+        <item name="x_cta_bg">@drawable/ripple_primary_paper</item>
+        <item name="x_card_bg">@drawable/x_card_paper</item>
+        <item name="x_card_ripple_bg">@drawable/ripple_card_paper</item>
+        <item name="x_hero_bg">@drawable/x_hero_paper</item>
+        <item name="x_hero_on_bg">@drawable/x_hero_on_paper</item>
+        <item name="x_node_bg">@drawable/x_node_paper</item>
+        <item name="x_node_on_bg">@drawable/x_node_on_paper</item>
+        <item name="x_pill_bg">@drawable/x_pill_paper</item>
+        <item name="x_chip_bg">@drawable/x_chip_paper</item>
+        <item name="x_icon_btn_bg">@drawable/ripple_icon_btn_paper</item>
+        <item name="x_ghost_bg">@drawable/ripple_ghost_paper</item>
+        <item name="x_meter_in_bg">@drawable/x_meter_in_paper</item>
+        <item name="x_meter_out_bg">@drawable/x_meter_out_paper</item>
+        <item name="x_header_rule">@drawable/x_header_rule_paper</item>
+        <item name="x_cta_running_bg">@drawable/ripple_primary_paper</item>
+        <item name="x_cta_text_on">@color/p_btn_text</item>
+        <item name="x_cta_text_off">@color/p_btn_text</item>
+        <item name="x_cta_icon">@color/p_accent_2</item>
+        <item name="x_seek_track">@drawable/x_seek_track_paper</item>
+        <item name="x_seek_thumb">@drawable/x_seek_thumb_paper</item>
+        <item name="x_switch_style">@style/X.Switch.Paper</item>
+        <item name="x_mode_row_bg">@drawable/x_mode_row_paper</item>
+        <item name="x_value_bg">@drawable/x_value_pill_paper</item>
+        <item name="x_dialog_bg">@drawable/x_dialog_paper</item>
+        <item name="x_sheet_bg">@drawable/x_sheet_bg_paper</item>
+        <item name="x_sheet_item_bg">@drawable/x_sheet_item_paper</item>
+        <item name="x_sheet_item_on_bg">@drawable/x_sheet_item_on_paper</item>
+        <item name="x_import_bg">@drawable/x_import_paper</item>
+        <item name="x_script_ico_bg">@drawable/x_script_ico_paper</item>
+        <item name="x_grip_bg">@drawable/x_grip_paper</item>
+        <item name="x_nav_bg">@drawable/x_nav_paper</item>
+        <item name="x_nav_item_on">@drawable/x_nav_item_paper</item>
+    </style>
+
+    <style name="X176.Sheet.Book" parent="X176.Book">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="X176.Sheet.Paper" parent="X176.Paper">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <!--
+        底部脚本面板用的对话框主题：只加窗口相关的几条，
+        颜色仍从 X176.Night / X176.Twilight 继承，保证 ?attr/x_* 能解析。
+    -->
+    <style name="X176.Dialog.Paper" parent="X176.Paper">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">?attr/x_dialog_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowMinWidthMajor">86%</item>
+        <item name="android:windowMinWidthMinor">86%</item>
+        <item name="android:textColorPrimary">?attr/x_text</item>
+        <item name="android:textColorSecondary">?attr/x_text_2</item>
+        <item name="android:textColorAlertDialogListItem">?attr/x_text</item>
+        <item name="android:colorAccent">?attr/x_accent</item>
+        <item name="android:colorControlActivated">?attr/x_accent</item>
+    </style>
+
+    <style name="X176.Dialog.Night" parent="X176.Night">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">?attr/x_dialog_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowMinWidthMajor">86%</item>
+        <item name="android:windowMinWidthMinor">86%</item>
+        <item name="android:textColorPrimary">?attr/x_text</item>
+        <item name="android:textColorSecondary">?attr/x_text_2</item>
+        <item name="android:textColorAlertDialogListItem">?attr/x_text</item>
+        <item name="android:colorAccent">?attr/x_accent</item>
+        <item name="android:colorControlActivated">?attr/x_accent</item>
+    </style>
+
+    <style name="X176.Dialog.Twilight" parent="X176.Twilight">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">?attr/x_dialog_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowMinWidthMajor">86%</item>
+        <item name="android:windowMinWidthMinor">86%</item>
+        <item name="android:textColorPrimary">?attr/x_text</item>
+        <item name="android:textColorSecondary">?attr/x_text_2</item>
+        <item name="android:textColorAlertDialogListItem">?attr/x_text</item>
+        <item name="android:colorAccent">?attr/x_accent</item>
+        <item name="android:colorControlActivated">?attr/x_accent</item>
+    </style>
+
+    <style name="X176.Dialog.Book" parent="X176.Book">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBackground">?attr/x_dialog_bg</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowMinWidthMajor">86%</item>
+        <item name="android:windowMinWidthMinor">86%</item>
+        <item name="android:textColorPrimary">?attr/x_text</item>
+        <item name="android:textColorSecondary">?attr/x_text_2</item>
+        <item name="android:textColorAlertDialogListItem">?attr/x_text</item>
+        <item name="android:colorAccent">?attr/x_accent</item>
+        <item name="android:colorControlActivated">?attr/x_accent</item>
+    </style>
+
+    <style name="X176.Sheet.Night" parent="X176.Night">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="X176.Sheet.Twilight" parent="X176.Twilight">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>

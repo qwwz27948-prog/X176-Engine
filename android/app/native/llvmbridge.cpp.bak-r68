@@ -1,0 +1,461 @@
+// llvmbridge.cpp —— LLVM ORC JIT 的 JNI 桥（dev/可选后端）
+//
+// 与 tccbridge 的关系：两者导出**同一个 ABI**（x176_engine_start/process），
+// 上层只按句柄选择后端，不关心是 TCC 还是 LLVM 生成的机器码。
+//
+// 链路：Eel2Cpp 发出 IR → LLVMParseIRInContext → LLVMRunPasses("default<O2>")
+//       → ORC LLJIT 加模块 → Lookup 取函数指针 → 直调
+//
+// 为什么不用 clang 前端：clang 的库再 +100 MB 级，而 IR 我们自己就能发。
+// 体积账：libLLVM.so 约 127 MB（dev 包才带）。
+
+#include <jni.h>
+
+#include <string>
+#include <cstdint>
+#include <cstring>
+#include <cstdio>
+#include <ctime>
+
+#include <android/log.h>
+#define LOGI(...) __android_log_print(ANDROID_LOG_INFO, "x176llvm", __VA_ARGS__)
+
+#include <llvm-c/Core.h>
+#include <llvm-c/IRReader.h>
+#include <llvm-c/Analysis.h>
+#include <llvm-c/Target.h>
+#include <llvm-c/TargetMachine.h>
+#include <llvm-c/LLJIT.h>
+#include <llvm-c/Orc.h>
+#include <llvm-c/Error.h>
+#include <llvm-c/Transforms/PassBuilder.h>
+
+namespace {
+
+std::string gLastError;
+std::string gStats;                 // 上一轮 load 的分阶段耗时（ms），供 backend.llvm 诊断
+
+void setErr(const char* msg) {
+    gLastError = msg ? msg : "(null)";
+}
+
+/** 目标初始化：少一个 AsmPrinter 就会报 "Target does not support MC emission"。 */
+bool initTargetOnce() {
+    static bool done = false;
+    if (done) return true;
+    LLVMInitializeAArch64TargetInfo();
+    LLVMInitializeAArch64Target();
+    LLVMInitializeAArch64TargetMC();
+    LLVMInitializeAArch64AsmPrinter();
+    LLVMInitializeAArch64AsmParser();
+    done = true;
+    return true;
+}
+
+bool consume(LLVMErrorRef e, const char* what) {
+    if (!e) return true;
+    char* msg = LLVMGetErrorMessage(e);
+    gLastError = std::string(what) + ": " + (msg ? msg : "?");
+    LLVMDisposeErrorMessage(msg);
+    return false;
+}
+
+
+/** 对象缓存：把 O2 后的 .o 落盘，二次加载直接进 ObjectLayer，跳过 parse/passes/codegen。 */
+static uint64_t fnv1a(const char* d, size_t n) {
+    uint64_t h = 1469598103934665603ULL;
+    for (size_t i = 0; i < n; ++i) { h ^= (unsigned char) d[i]; h *= 1099511628211ULL; }
+    return h;
+}
+
+/** 从已缓存的 .o 直接建 JIT；失败返回 0（调用方回落到正常编译）。 */
+struct IrMod {
+    LLVMOrcLLJITRef jit;
+    void (*start)(double);
+    void (*process)(double*, double*, long long);
+    int (*fault)(void);
+    bool objEmitted = false;
+};
+
+IrMod* from(jlong h) { return (IrMod*) (intptr_t) h; }
+
+static jlong jitFromObject(const char* path) {
+    LLVMMemoryBufferRef mb = nullptr;
+    char* err = nullptr;
+    if (LLVMCreateMemoryBufferWithContentsOfFile(path, &mb, &err)) {
+        LLVMDisposeMessage(err);
+        return 0;
+    }
+    LLVMOrcLLJITRef jit = nullptr;
+    if (!consume(LLVMOrcCreateLLJIT(&jit, nullptr), "LLJIT")) return 0;
+    if (!consume(LLVMOrcLLJITAddObjectFile(jit, LLVMOrcLLJITGetMainJITDylib(jit), mb), "add obj")) {
+        LLVMOrcDisposeLLJIT(jit);
+        return 0;
+    }
+    IrMod* m = new IrMod();
+    m->jit = jit;
+    m->fault = nullptr;
+    LLVMOrcExecutorAddress a = 0;
+    if (!consume(LLVMOrcLLJITLookup(jit, &a, "x176_engine_start"), "lookup start")) { delete m; return 0; }
+    m->start = (void (*)(double)) (uintptr_t) a;
+    if (!consume(LLVMOrcLLJITLookup(jit, &a, "x176_engine_process"), "lookup process")) { delete m; return 0; }
+    m->process = (void (*)(double*, double*, long long)) (uintptr_t) a;
+    LLVMErrorRef fe = LLVMOrcLLJITLookup(jit, &a, "x176_engine_fault");
+    if (!fe) m->fault = (int (*)(void)) (uintptr_t) a;
+    else LLVMConsumeError(fe);
+    return (jlong) (intptr_t) m;
+}
+
+
+}  // namespace
+
+extern "C" {
+
+/** 自检：编译一段 IR 并执行，返回结果字符串（不依赖外部脚本）。 */
+JNIEXPORT jstring JNICALL
+Java_com_x176_engine_Llvm_selfTest(JNIEnv* env, jclass) {
+    initTargetOnce();
+    const char* ir =
+        "define double @f(double %x) {\n"
+        "  %y = fmul double %x, 3.0\n"
+        "  %z = fadd double %y, 1.0\n"
+        "  ret double %z\n"
+        "}\n";
+
+    LLVMContextRef ctx = LLVMContextCreate();
+    LLVMMemoryBufferRef buf = LLVMCreateMemoryBufferWithMemoryRangeCopy(ir, strlen(ir), "selftest");
+    LLVMModuleRef mod = nullptr;
+    char* parseErr = nullptr;
+    LOGI("load: parse start");
+    if (LLVMParseIRInContext(ctx, buf, &mod, &parseErr)) {
+        std::string m = parseErr ? parseErr : "parse failed";
+        LLVMDisposeMessage(parseErr);
+        LLVMContextDispose(ctx);
+        return env->NewStringUTF(("FAIL " + m).c_str());
+    }
+
+    LLVMOrcLLJITRef jit = nullptr;
+    if (!consume(LLVMOrcCreateLLJIT(&jit, nullptr), "LLJIT")) return env->NewStringUTF("FAIL jit");
+    LOGI("load: lljit created, adding module");
+    LLVMOrcThreadSafeContextRef tsc = LLVMOrcCreateNewThreadSafeContext();
+    LLVMOrcThreadSafeModuleRef tsm = LLVMOrcCreateNewThreadSafeModule(mod, tsc);
+    if (!consume(LLVMOrcLLJITAddLLVMIRModule(jit, LLVMOrcLLJITGetMainJITDylib(jit), tsm), "add")) {
+        return env->NewStringUTF("FAIL add");
+    }
+    LLVMOrcExecutorAddress addr = 0;
+    if (!consume(LLVMOrcLLJITLookup(jit, &addr, "f"), "lookup")) {
+        return env->NewStringUTF("FAIL lookup");
+    }
+    double (*f)(double) = (double (*)(double)) (uintptr_t) addr;
+    char out[128];
+    snprintf(out, sizeof(out), "OK f(2)=%.3f", f(2.0));
+    return env->NewStringUTF(out);
+}
+
+static double nowMs() {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
+}
+
+/** 编译一段 IR，成功后返回句柄（0 = 失败，原因见 lastError）。 */
+/**
+ * 编译主流程。cachePath 非空时，把 O2 后的目标文件写到该路径（供下次直接加载）。
+ * ir/pipe 都是已取得的 C 字符串，本函数不负责释放。
+ */
+static jlong loadImpl(JNIEnv* env, const char* ir, const char* pipe, const char* cachePath) {
+    LOGI("load: enter, ir=%zu bytes%s", strlen(ir), cachePath ? " (will cache)" : "");
+    double t0 = nowMs();
+
+    LLVMContextRef ctx = LLVMContextCreate();
+    LLVMMemoryBufferRef membuf = LLVMCreateMemoryBufferWithMemoryRangeCopy(ir, strlen(ir), "eel");
+    LLVMModuleRef mod = nullptr;
+    char* parseErr = nullptr;
+    if (LLVMParseIRInContext(ctx, membuf, &mod, &parseErr)) {
+        setErr(parseErr ? parseErr : "IR 解析失败");
+        LLVMDisposeMessage(parseErr);
+        LLVMContextDispose(ctx);
+        return 0;
+    }
+    double t1 = nowMs();
+
+    // 默认 JIT 不校验 IR：无效 CFG（例如 phi 前驱写错）会被安静地编成读垃圾值的代码。
+    {
+        char* verr = nullptr;
+        if (LLVMVerifyModule(mod, LLVMReturnStatusAction, &verr)) {
+            setErr(verr ? verr : "IR 校验失败");
+            LLVMDisposeMessage(verr);
+            LLVMDisposeModule(mod);
+            LLVMContextDispose(ctx);
+            return 0;
+        }
+        LLVMDisposeMessage(verr);
+    }
+
+    LLVMTargetRef target = nullptr;
+    char* tErr = nullptr;
+    char* defTriple = LLVMGetDefaultTargetTriple();
+    if (LLVMGetTargetFromTriple(defTriple, &target, &tErr) != 0) {
+        setErr(tErr ? tErr : "no target");
+        LLVMDisposeMessage(tErr);
+        LLVMDisposeMessage(defTriple);
+        LLVMDisposeModule(mod);
+        LLVMContextDispose(ctx);
+        return 0;
+    }
+    char* cpuName = LLVMGetHostCPUName();
+    char* cpuFeat = LLVMGetHostCPUFeatures();
+    LLVMTargetMachineRef tm = LLVMCreateTargetMachine(target, defTriple,
+                                                      cpuName ? cpuName : "generic",
+                                                      cpuFeat ? cpuFeat : "",
+                                                      LLVMCodeGenLevelDefault, LLVMRelocDefault,
+                                                      LLVMCodeModelJITDefault);
+    LLVMDisposeMessage(cpuName);
+    LLVMDisposeMessage(cpuFeat);
+    LLVMDisposeMessage(defTriple);
+
+    LLVMErrorRef pe = LLVMRunPasses(mod, pipe, tm, LLVMCreatePassBuilderOptions());
+    double t2 = nowMs();
+    if (pe) {
+        consume(pe, "optimize");
+        LLVMDisposeTargetMachine(tm);
+        LLVMDisposeModule(mod);
+        LLVMContextDispose(ctx);
+        return 0;
+    }
+
+    // 落盘 .o：必须在交给 ORC 之前做（之后模块归 JIT 管）
+    bool cached = false;
+    if (cachePath) {
+        char* eErr = nullptr;
+        if (LLVMTargetMachineEmitToFile(tm, mod, (char*) cachePath, LLVMObjectFile, &eErr) == 0) {
+            cached = true;
+        } else {
+            LOGI("cache: emit failed: %s", eErr ? eErr : "?");
+            LLVMDisposeMessage(eErr);
+            remove(cachePath);
+        }
+    }
+    LLVMDisposeTargetMachine(tm);
+
+    LLVMOrcLLJITRef jit = nullptr;
+    if (!consume(LLVMOrcCreateLLJIT(&jit, nullptr), "LLJIT")) return 0;
+    LLVMOrcThreadSafeContextRef tsc = LLVMOrcCreateNewThreadSafeContext();
+    LLVMOrcThreadSafeModuleRef tsm = LLVMOrcCreateNewThreadSafeModule(mod, tsc);
+    if (!consume(LLVMOrcLLJITAddLLVMIRModule(jit, LLVMOrcLLJITGetMainJITDylib(jit), tsm), "add")) return 0;
+
+    IrMod* m = new IrMod();
+    m->jit = jit;
+    m->objEmitted = cached;
+    LLVMOrcExecutorAddress a = 0;
+    if (!consume(LLVMOrcLLJITLookup(jit, &a, "x176_engine_start"), "lookup start")) { delete m; return 0; }
+    m->start = (void (*)(double)) (uintptr_t) a;
+    if (!consume(LLVMOrcLLJITLookup(jit, &a, "x176_engine_process"), "lookup process")) { delete m; return 0; }
+    m->process = (void (*)(double*, double*, long long)) (uintptr_t) a;
+    LLVMErrorRef fe = LLVMOrcLLJITLookup(jit, &a, "x176_engine_fault");
+    if (!fe) {
+        m->fault = (int (*)(void)) (uintptr_t) a;
+    } else {
+        LLVMConsumeError(fe);
+        m->fault = nullptr;
+    }
+    double t3 = nowMs();
+    char stat[160];
+    snprintf(stat, sizeof(stat), "parse=%.0fms passes=%.0fms codegen=%.0fms%s",
+             t1 - t0, t2 - t1, t3 - t2, cached ? " (cached)" : "");
+    gStats = stat;
+    LOGI("load: done %s", stat);
+    return (jlong) (intptr_t) m;
+}
+
+JNIEXPORT jlong JNICALL
+Java_com_x176_engine_Llvm_loadWithPipeline(JNIEnv* env, jclass, jstring jir, jstring jpipe) {
+    if (!jir) return 0;
+    initTargetOnce();
+    const char* ir = env->GetStringUTFChars(jir, nullptr);
+    if (!ir) return 0;
+    const char* pipe = jpipe ? env->GetStringUTFChars(jpipe, nullptr) : "default<O2>";
+    jlong h = loadImpl(env, ir, pipe, nullptr);
+    env->ReleaseStringUTFChars(jir, ir);
+    if (jpipe) env->ReleaseStringUTFChars(jpipe, pipe);
+    return h;
+}
+
+/**
+ * 带对象缓存的编译。命中缓存时只有「读 .o + 加进 ObjectLayer」，Quantum 这类 4 秒级脚本降到毫秒级。
+ * 缓存名含 IR 的 FNV-1a 与 LLVM 版本前缀，语义或版本变更自动失效。
+ */
+/** 缓存文件路径（与 loadCached 用同一套命名）。 */
+static std::string cachePathFor(const char* ir, const char* dir) {
+    char name[64];
+    unsigned long long h = (unsigned long long) fnv1a(ir, strlen(ir));
+    snprintf(name, sizeof(name), "/x176-21.1.8-%016llx.o", h);
+    return std::string(dir) + name;
+}
+
+/** 这条 IR 有没有现成的 .o 缓存。 */
+JNIEXPORT jboolean JNICALL
+Java_com_x176_engine_Llvm_hasCached(JNIEnv* env, jclass, jstring jir, jstring jdir) {
+    if (!jir || !jdir) return JNI_FALSE;
+    const char* ir = env->GetStringUTFChars(jir, nullptr);
+    const char* dir = env->GetStringUTFChars(jdir, nullptr);
+    jboolean ok = JNI_FALSE;
+    if (ir && dir && *dir) {
+        std::string p = cachePathFor(ir, dir);
+        FILE* f = fopen(p.c_str(), "rb");
+        if (f) { fclose(f); ok = JNI_TRUE; }
+    }
+    if (ir) env->ReleaseStringUTFChars(jir, ir);
+    if (dir) env->ReleaseStringUTFChars(jdir, dir);
+    return ok;
+}
+
+/**
+ * 只编译并写缓存，不建 JIT。给「大脚本首次用 TCC 起播、后台慢慢烘缓存」用：
+ * 下次切换这条脚本时 loadCached 直接命中，毫秒级进 LLVM。
+ */
+JNIEXPORT jboolean JNICALL
+Java_com_x176_engine_Llvm_warmCache(JNIEnv* env, jclass, jstring jir, jstring jdir) {
+    if (!jir || !jdir) return JNI_FALSE;
+    initTargetOnce();
+    const char* ir = env->GetStringUTFChars(jir, nullptr);
+    const char* dir = env->GetStringUTFChars(jdir, nullptr);
+    jboolean ok = JNI_FALSE;
+    if (ir && dir && *dir) {
+        std::string p = cachePathFor(ir, dir);
+        double t0 = nowMs();
+        jlong h = loadImpl(env, ir, "default<O2>", p.c_str());
+        if (h) {
+            IrMod* m = from(h);
+            if (m) { if (m->jit) LLVMOrcDisposeLLJIT(m->jit); delete m; }
+            ok = JNI_TRUE;
+            LOGI("warm: %.0fms %s", nowMs() - t0, p.c_str());
+        }
+    }
+    if (ir) env->ReleaseStringUTFChars(jir, ir);
+    if (dir) env->ReleaseStringUTFChars(jdir, dir);
+    return ok;
+}
+
+JNIEXPORT jlong JNICALL
+Java_com_x176_engine_Llvm_loadCached(JNIEnv* env, jclass, jstring jir, jstring jdir) {
+    if (!jir) return 0;
+    initTargetOnce();
+    const char* ir = env->GetStringUTFChars(jir, nullptr);
+    if (!ir) return 0;
+
+    std::string cachePath;
+    if (jdir) {
+        const char* dir = env->GetStringUTFChars(jdir, nullptr);
+        if (dir && *dir) cachePath = cachePathFor(ir, dir);
+        if (dir) env->ReleaseStringUTFChars(jdir, dir);
+    }
+
+    if (!cachePath.empty()) {
+        FILE* f = fopen(cachePath.c_str(), "rb");
+        if (f) {
+            fclose(f);
+            double c0 = nowMs();
+            jlong h = jitFromObject(cachePath.c_str());
+            if (h) {
+                gStats = "cache-hit";
+                LOGI("cache: hit %.0fms %s", nowMs() - c0, cachePath.c_str());
+                env->ReleaseStringUTFChars(jir, ir);
+                return h;
+            }
+            remove(cachePath.c_str());
+            LOGI("cache: bad entry removed");
+        }
+    }
+
+    jlong h = loadImpl(env, ir, "default<O2>", cachePath.empty() ? nullptr : cachePath.c_str());
+    env->ReleaseStringUTFChars(jir, ir);
+    return h;
+}
+
+JNIEXPORT jlong JNICALL
+Java_com_x176_engine_Llvm_load(JNIEnv* env, jclass c, jstring jir) {
+    return Java_com_x176_engine_Llvm_loadWithPipeline(env, c, jir, nullptr);
+}
+
+JNIEXPORT jstring JNICALL
+Java_com_x176_engine_Llvm_loadStats(JNIEnv* env, jclass) {
+    return env->NewStringUTF(gStats.c_str());
+}
+
+JNIEXPORT jstring JNICALL
+Java_com_x176_engine_Llvm_lastError(JNIEnv* env, jclass) {
+    return env->NewStringUTF(gLastError.c_str());
+}
+
+JNIEXPORT void JNICALL
+Java_com_x176_engine_Llvm_start(JNIEnv*, jclass, jlong h, jdouble sr) {
+    IrMod* m = from(h);
+    if (m && m->start) m->start((double) sr);
+}
+
+JNIEXPORT void JNICALL
+Java_com_x176_engine_Llvm_process(JNIEnv* env, jclass, jlong h, jdoubleArray jl, jdoubleArray jr, jint n) {
+    IrMod* m = from(h);
+    if (!m || !m->process) return;
+    jdouble* L = env->GetDoubleArrayElements(jl, nullptr);
+    jdouble* R = env->GetDoubleArrayElements(jr, nullptr);
+    if (L && R) m->process(L, R, (long long) n);
+    if (L) env->ReleaseDoubleArrayElements(jl, L, 0);
+    if (R) env->ReleaseDoubleArrayElements(jr, R, 0);
+}
+
+/**
+ * PCM16 链入口：语义与 tccbridge 的 processChain 完全一致（一次转换、按序过每个脚本、一次回转）。
+ * 两条后端必须用同样的换算与饱和，否则换后端会有音量/削波差异。
+ */
+JNIEXPORT void JNICALL
+Java_com_x176_engine_Llvm_processChainPcm(JNIEnv* env, jclass, jlongArray jhs,
+                                          jshortArray pcm, jint frames) {
+    if (!jhs || !pcm || frames <= 0 || frames > 4096) return;
+    jsize n = env->GetArrayLength(jhs);
+    if (n <= 0) return;
+
+    jlong* hs = env->GetLongArrayElements(jhs, nullptr);
+    if (!hs) return;
+    jshort* p = env->GetShortArrayElements(pcm, nullptr);
+    if (!p) { env->ReleaseLongArrayElements(jhs, hs, JNI_ABORT); return; }
+
+    double L[4096], R[4096];
+    for (int i = 0; i < frames; ++i) {
+        L[i] = (double) p[2 * i] / 32768.0;
+        R[i] = (double) p[2 * i + 1] / 32768.0;
+    }
+    for (jsize k = 0; k < n; ++k) {
+        IrMod* m = from(hs[k]);
+        if (m && m->process) m->process(L, R, (long long) frames);
+    }
+    for (int i = 0; i < frames; ++i) {
+        double l = L[i] * 32768.0;
+        double r = R[i] * 32768.0;
+        if (l > 32767.0) l = 32767.0;
+        if (l < -32768.0) l = -32768.0;
+        if (r > 32767.0) r = 32767.0;
+        if (r < -32768.0) r = -32768.0;
+        p[2 * i] = (jshort) l;
+        p[2 * i + 1] = (jshort) r;
+    }
+    env->ReleaseShortArrayElements(pcm, p, 0);
+    env->ReleaseLongArrayElements(jhs, hs, JNI_ABORT);
+}
+
+JNIEXPORT jint JNICALL
+Java_com_x176_engine_Llvm_fault(JNIEnv*, jclass, jlong h) {
+    IrMod* m = from(h);
+    return (m && m->fault) ? m->fault() : 0;
+}
+
+JNIEXPORT void JNICALL
+Java_com_x176_engine_Llvm_free(JNIEnv*, jclass, jlong h) {
+    IrMod* m = from(h);
+    if (!m) return;
+    if (m->jit) LLVMOrcDisposeLLJIT(m->jit);
+    delete m;
+}
+
+}  // extern "C"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主题色卡：夜色紫 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:centerX="0.72"
+        android:centerY="0.72"
+        android:startColor="#FF0C0914"
+        android:centerColor="#FF4C1D95"
+        android:endColor="#FF8B5CF6" />
+    <corners android:radius="12dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#24FFFFFF" />
+</shape>

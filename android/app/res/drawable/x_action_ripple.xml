@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 动作行/取消行：透明底 + 主题反馈色 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/x_ripple">
+    <item android:drawable="@android:color/transparent" />
+</ripple>

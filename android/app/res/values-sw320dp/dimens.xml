@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    小屏（sw 320–359dp，含 320×480 / 320×568 这一档）：
+    收紧留白与高度，保证一屏能看到状态卡 + 主按钮。
+-->
+<resources>
+    <dimen name="x_pad_page">16dp</dimen>
+    <dimen name="x_pad_page_top">12dp</dimen>
+    <dimen name="x_pad_page_top_settings">16dp</dimen>
+    <dimen name="x_pad_page_bottom">24dp</dimen>
+    <dimen name="x_gap_card">10dp</dimen>
+
+    <dimen name="x_pad_card">14dp</dimen>
+    <dimen name="x_pad_card_v">13dp</dimen>
+    <dimen name="x_pad_row">13dp</dimen>
+    <dimen name="x_pad_row_v">12dp</dimen>
+    <dimen name="x_pad_hero">15dp</dimen>
+    <dimen name="x_pad_hero_v">14dp</dimen>
+
+    <dimen name="x_h_cta">50dp</dimen>
+    <dimen name="x_h_ghost">44dp</dimen>
+    <dimen name="x_h_eq">50dp</dimen>
+
+    <dimen name="x_ts_title">23sp</dimen>
+    <dimen name="x_ts_title_page">21sp</dimen>
+    <dimen name="x_ts_display">12.5sp</dimen>
+    <dimen name="x_ts_body">11.5sp</dimen>
+    <dimen name="x_ts_cta">14.5sp</dimen>
+</resources>

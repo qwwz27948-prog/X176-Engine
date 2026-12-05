@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    X176 Engine 自适应图标背景层：纸色纯色。
+    Infinity B 版（紫）配色：纸 #F7F2E8 / 青墨带 #15171C / 紫节点 #7A5AF8。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FFF7F2E8" />
+</shape>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纸页面板选中条目：浅色纸染 + 2dp 左强调线 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_chip" />
+        </shape>
+    </item>
+    <item
+        android:width="2dp"
+        android:gravity="left">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_accent" />
+        </shape>
+    </item>
+</layer-list>

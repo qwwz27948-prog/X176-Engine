@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 输出电平条：紫→品红 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_track" />
+            <corners android:radius="@dimen/x_pill" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <gradient
+                    android:angle="0"
+                    android:startColor="?attr/x_meter_out_a"
+                    android:endColor="?attr/x_meter_out_b" />
+                <corners android:radius="@dimen/x_pill" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

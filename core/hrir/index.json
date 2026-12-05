@@ -1,0 +1,19 @@
+{
+  "source": "MIT Media Lab KEMAR compact HRTF",
+  "url": "https://sound.media.mit.edu/resources/KEMAR.html",
+  "sampleRate": 44100,
+  "taps": 128,
+  "azimuths": [
+    -60,
+    -30,
+    0,
+    30,
+    60
+  ],
+  "elevations": [
+    0,
+    40
+  ],
+  "layout": "el-major, then az, then ear L/R, then tap",
+  "values": 2560
+}

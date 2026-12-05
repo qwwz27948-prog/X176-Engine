@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书页工程 hero：旧纸底 + 双线框（外褐线 / 内细线） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_hero_card" />
+            <corners android:radius="3dp" />
+            <stroke
+                android:width="1dp"
+                android:color="?attr/x_stroke" />
+        </shape>
+    </item>
+    <item
+        android:bottom="3dp"
+        android:left="3dp"
+        android:right="3dp"
+        android:top="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+            <corners android:radius="1dp" />
+            <stroke
+                android:width="1dp"
+                android:color="?attr/x_card_hairline" />
+        </shape>
+    </item>
+</layer-list>

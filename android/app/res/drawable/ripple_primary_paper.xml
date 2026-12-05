@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纸面主题主按钮：墨色实底 + 轻微暖色反馈 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/x_ripple_cta">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_cta_fill" />
+            <corners android:radius="@dimen/x_r_paper_ctrl" />
+        </shape>
+    </item>
+</ripple>

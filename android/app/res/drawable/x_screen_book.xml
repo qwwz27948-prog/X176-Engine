@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书页工程背景：旧纸渐变 + 粗纤维/霉点 + 极淡 Q 水印 + 边缘压暗 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="?attr/x_bg"
+                android:endColor="?attr/x_bg_deep" />
+        </shape>
+    </item>
+    <item>
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/paper_grain"
+            android:tileMode="repeat" />
+    </item>
+    <item>
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/paper_foxing"
+            android:tileMode="repeat" />
+    </item>
+    <item
+        android:width="180dp"
+        android:height="180dp"
+        android:right="4dp"
+        android:bottom="58dp"
+        android:gravity="bottom|right">
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/paper_q_book" />
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.44"
+                android:gradientRadius="720dp"
+                android:startColor="#00DCCBB0"
+                android:centerColor="#00DCCBB0"
+                android:endColor="#245A4028" />
+        </shape>
+    </item>
+</layer-list>

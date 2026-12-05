@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纸页主题小样：骨白 → 青墨 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#FFFAF7F0"
+        android:centerColor="#FFE4DFD2"
+        android:endColor="#FF56756B" />
+    <corners android:radius="10dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#FF56756B" />
+</shape>

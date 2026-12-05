@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    场景预设（5 条）：{gain 衰减 dB, delay ms, mix %}
+      通话   6 /  0 / 100   清晰优先，压一点电平，零延迟
+      录音  12 /  0 / 100   监听保守，留足余量
+      直播   3 /  0 / 100   近原声、低延迟
+      安静  18 / 120 / 60   小音量 + 深缓冲（用延迟换算力），半干半湿
+      自定义  3 /  0 / 100   仅作标记，点击不改变当前参数
+-->
+<resources>
+
+    <integer-array name="x_preset_gain">
+        <item>6</item>
+        <item>12</item>
+        <item>3</item>
+        <item>18</item>
+        <item>3</item>
+    </integer-array>
+
+    <integer-array name="x_preset_delay">
+        <item>0</item>
+        <item>0</item>
+        <item>0</item>
+        <item>120</item>
+        <item>0</item>
+    </integer-array>
+
+    <integer-array name="x_preset_mix">
+        <item>100</item>
+        <item>100</item>
+        <item>100</item>
+        <item>60</item>
+        <item>100</item>
+    </integer-array>
+
+</resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    平板 / 折叠展开（sw ≥ 600dp）：
+    内容按 620dp 居中的阅读列排布，整体等比放大一档，
+    字号同步上调——低密度平板上小字会显得偏小。
+-->
+<resources>
+    <dimen name="x_pad_page">26dp</dimen>
+    <dimen name="x_pad_page_top">20dp</dimen>
+    <dimen name="x_pad_page_top_settings">24dp</dimen>
+    <dimen name="x_pad_page_bottom">36dp</dimen>
+    <dimen name="x_gap_card">16dp</dimen>
+
+    <dimen name="x_pad_card">20dp</dimen>
+    <dimen name="x_pad_card_v">18dp</dimen>
+    <dimen name="x_pad_row">18dp</dimen>
+    <dimen name="x_pad_row_v">16dp</dimen>
+    <dimen name="x_pad_hero">24dp</dimen>
+    <dimen name="x_pad_hero_v">20dp</dimen>
+
+    <dimen name="x_h_cta">62dp</dimen>
+    <dimen name="x_h_ghost">50dp</dimen>
+    <dimen name="x_h_eq">78dp</dimen>
+    <dimen name="x_h_track">10dp</dimen>
+    <dimen name="x_ico_sheet">44dp</dimen>
+    <dimen name="x_pad_sheet_item">16dp</dimen>
+    <dimen name="x_pad_sheet_item_v">14dp</dimen>
+    <dimen name="x_h_import">48dp</dimen>
+
+    <dimen name="x_ts_title">30sp</dimen>
+    <dimen name="x_ts_title_page">28sp</dimen>
+    <dimen name="x_ts_sheet_title">16sp</dimen>
+    <dimen name="x_ts_display">15sp</dimen>
+    <dimen name="x_ts_body">13.5sp</dimen>
+    <dimen name="x_ts_meta">12.5sp</dimen>
+    <dimen name="x_ts_micro">12sp</dimen>
+    <dimen name="x_ts_pico">10.5sp</dimen>
+    <dimen name="x_ts_sub">11.5sp</dimen>
+    <dimen name="x_ts_section">10.5sp</dimen>
+    <dimen name="x_ts_card_title">12.5sp</dimen>
+    <dimen name="x_ts_label">12.5sp</dimen>
+    <dimen name="x_ts_hint">10.5sp</dimen>
+    <dimen name="x_ts_value">10.5sp</dimen>
+    <dimen name="x_ts_mono">10.5sp</dimen>
+    <dimen name="x_ts_cta">17sp</dimen>
+    <dimen name="x_ts_ghost">12.5sp</dimen>
+
+    <dimen name="x_content_max">620dp</dimen>
+    <dimen name="x_sheet_max">560dp</dimen>
+</resources>

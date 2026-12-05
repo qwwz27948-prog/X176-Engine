@@ -1,0 +1,52 @@
+﻿line,name,group,default,builder_intent,app_visible,note
+1279,PRE_BASS,PRE 宏旋钮,1,user,yes,低频厚度：75Hz 钟形
+1280,PRE_BODY,PRE 宏旋钮,1,user,yes,低中频体量：250Hz 低架
+1281,PRE_MID,PRE 宏旋钮,1,user,yes,中高收敛：3.3kHz 钟形（去纸感主刀）
+1282,PRE_TOP,PRE 宏旋钮,1,user,yes,高频去毛刺：6.3kHz 钟形
+1288,N1_MID,节点 1 参数,1.0,user,yes,表达式 1.0
+1288,N1_SIDE,节点 1 参数,0.0,user,yes,表达式 0.0
+1288,N1_FREQ,节点 1 参数,75,user,yes,表达式 75
+1288,N1_GAIN,节点 1 参数,1.8,user,yes,表达式 1.8 * PRE_BASS
+1288,N1_Q,节点 1 参数,1.1,user,yes,表达式 1.1
+1297,N2_MID,节点 2 参数,1.0,user,yes,表达式 1.0
+1297,N2_SIDE,节点 2 参数,0.0,user,yes,表达式 0.0
+1297,N2_FREQ,节点 2 参数,250,user,yes,表达式 250
+1297,N2_GAIN,节点 2 参数,1.0,user,yes,表达式 1.0 * PRE_BODY
+1297,N2_Q,节点 2 参数,0.6,user,yes,表达式 0.6
+1304,N3_MID,节点 3 参数,1.0,user,yes,表达式 1.0
+1304,N3_SIDE,节点 3 参数,1.25,user,yes,表达式 1.25
+1304,N3_FREQ,节点 3 参数,3300,user,yes,表达式 3300
+1304,N3_GAIN,节点 3 参数,-2.0,user,yes,表达式 -2.0 * PRE_MID
+1304,N3_Q,节点 3 参数,0.8,user,yes,表达式 0.8
+1310,N4_MID,节点 4 参数,1.0,user,yes,表达式 1.0
+1310,N4_SIDE,节点 4 参数,1.25,user,yes,表达式 1.25
+1310,N4_FREQ,节点 4 参数,6300,user,yes,表达式 6300
+1310,N4_GAIN,节点 4 参数,-1.2,user,yes,表达式 -1.2 * PRE_TOP
+1310,N4_Q,节点 4 参数,1.0,user,yes,表达式 1.0
+422,CONST_IN_GAIN_DB,CONST 全局,0,user,yes,
+423,CONST_OUT_GAIN_DB,CONST 全局,-1.2,user,yes,[Warm Body] 75Hz 处净增益约 +1.3dB，留低频余量（纯线性增益，不染色；嫌小声可调回 0）
+424,CONST_WIDTH_COMP,CONST 全局,0,user,yes,
+425,CONST_PHASE_DISP,CONST 全局,0,user,yes,
+426,CONST_HUE_GLOBAL,CONST 全局,0,user,yes,
+427,CONST_DAMPING,CONST 全局,0,user,yes,1.7.31 调音常量：P_EQ_DAMPING=CONST_DAMPING×EQ_DAMPING_SCALE，仅 Dyn 载体消费——改动即变声
+428,CONST_OUT_LIMIT,CONST 全局,0,user,yes,0=关闭（默认）；1=启用输出软饱和限幅
+636,SQ2_INV,ADV 高级,0.707107,builder,yes (heuristic),1/√2（Butterworth Q，LR4 用）
+637,SAFE_A,ADV 高级,0.001,builder,yes (heuristic),1.7.31 调音内部尺度（SVF 增益/组合系数）——改动即变声
+638,SAFE_B,ADV 高级,1000,builder,yes (heuristic),1.7.31 调音内部尺度（组合系数幅值域）——改动即变声
+642,EQ_DAMPING_SCALE,ADV 高级,0.5,builder,yes (heuristic),set_p_eq: CONST_DAMPING 缩放
+643,HUE_EVEN_BASE_SCALE,ADV 高级,1.2,builder,yes (heuristic),set_p_even / set_p_hue: 基础量缩放
+644,SHARP_BASE_SCALE,ADV 高级,2,builder,yes (heuristic),set_p_sharp: 基础量缩放
+645,COMB_BASE_SCALE,ADV 高级,2,builder,yes (heuristic),set_p_comb: 基础量缩放
+646,SPREAD_AMT_SCALE,ADV 高级,0.6,builder,yes (heuristic),set_p_spread: 扩展量缩放
+647,WARP_STRETCH_SCALE,ADV 高级,1.5,builder,yes (heuristic),set_p_warp: 水平拉伸缩放
+650,WARP_WRAP_AMT,ADV 高级,2.95,builder,yes (heuristic),set_p_warp: wrap 系数
+651,WARP_XSAW_SCALE,ADV 高级,6,builder,yes (heuristic),set_p_warp: x_saw 缩放
+654,SMOOTH_REF_SR,ADV 高级,48000,builder,yes (heuristic),校音基准采样率；若以 44.1k 校音请改为 44100.0
+656,DAMP_SMOOTH_COEFF_REF,ADV 高级,0.1,builder,yes (heuristic),基准采样率下的阻尼平滑系数
+657,DC_FILTER_COEFF_REF,ADV 高级,0.005,builder,yes (heuristic),基准采样率下的直流偏移滤波系数
+658,EVEN_SMOOTH_COEFF_REF,ADV 高级,0.005,builder,yes (heuristic),基准采样率下的偶次谐波平滑系数
+664,SAW_DECAY_K,ADV 高级,0.6,builder,yes (heuristic),process_engine_atomic: saw 塑形衰减
+666,SHARP_SOFT_K,ADV 高级,0.5,builder,yes (heuristic),process_engine_atomic: sharp 软限幅
+667,WARP_XSAW_FRAC,ADV 高级,0.45,builder,yes (heuristic),process_engine_atomic: warp x_saw 分数混入
+689,SOUND_C,ADV 高级,343,builder,yes (heuristic),声速 m/s（20℃ 干空气；改温度请调此值）
+824,BUS_ANY,ADV 高级,0,runtime,yes (heuristic),运行时派生量；s_finalize 会重算，改这里无效

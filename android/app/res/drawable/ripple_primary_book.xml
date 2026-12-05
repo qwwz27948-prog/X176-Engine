@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书页工程主按钮：Claude 工程橙实底 + 暖纸色反馈 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/x_ripple_cta">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/x_cta_fill" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</ripple>

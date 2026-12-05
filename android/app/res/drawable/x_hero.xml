@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    状态卡：accent 9% → surface（对角渐变）+ 顶部 8% 白玻璃高光 + 1dp 内描边。
+    高光层内缩 1dp，保证 1dp 描边始终可见；不使用任何硬阴影（阴影交给 elevation）。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:endColor="?attr/x_surface"
+                android:startColor="?attr/x_hero_a" />
+            <corners android:radius="@dimen/x_r_hero" />
+            <stroke
+                android:width="@dimen/x_hairline"
+                android:color="?attr/x_stroke" />
+        </shape>
+    </item>
+
+    <item
+        android:bottom="@dimen/x_hairline"
+        android:left="@dimen/x_hairline"
+        android:right="@dimen/x_hairline"
+        android:top="@dimen/x_hairline">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:endColor="?attr/x_card_gloss_bottom"
+                android:startColor="?attr/x_card_gloss_top" />
+            <corners android:radius="@dimen/x_r_hero" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 暮光紫底：暖紫渐变 + 顶部极光（C084FC）+ 底部余晖（F0ABFC） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="?attr/x_bg"
+                android:endColor="?attr/x_bg_deep" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.30"
+                android:centerY="0.10"
+                android:gradientRadius="290dp"
+                android:startColor="#42C084FC"
+                android:endColor="#00C084FC" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.88"
+                android:centerY="0.74"
+                android:gradientRadius="300dp"
+                android:startColor="#1FF0ABFC"
+                android:endColor="#00F0ABFC" />
+        </shape>
+    </item>
+</layer-list>

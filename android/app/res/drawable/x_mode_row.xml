@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模式行背景：ripple 包住选中态底色，按住有水波、选中换底 + 描边 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#33FFFFFF">
+    <item android:drawable="@drawable/x_mode_card" />
+</ripple>

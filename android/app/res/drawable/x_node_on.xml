@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 链路节点：引擎激活态 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/x_chip" />
+    <corners android:radius="@dimen/x_pill" />
+    <stroke
+        android:width="1dp"
+        android:color="?attr/x_accent_46" />
+</shape>

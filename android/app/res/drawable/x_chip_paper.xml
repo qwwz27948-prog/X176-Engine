@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paper 场景条：下划线 tabs，而不是胶囊 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent" />
+                </shape>
+            </item>
+            <item
+                android:gravity="bottom"
+                android:height="2dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/x_accent" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@android:color/transparent" />
+                </shape>
+            </item>
+            <item
+                android:gravity="bottom"
+                android:height="1dp">
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/x_stroke" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

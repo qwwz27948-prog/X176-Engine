@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    大屏手机（sw 400–599dp，含 411/480dp 这一档）：
+    留白略松，均衡器给得更高一点，让状态卡更有分量。
+-->
+<resources>
+    <dimen name="x_pad_page">22dp</dimen>
+    <dimen name="x_gap_card">13dp</dimen>
+    <dimen name="x_h_eq">62dp</dimen>
+    <dimen name="x_ts_title">27sp</dimen>
+</resources>

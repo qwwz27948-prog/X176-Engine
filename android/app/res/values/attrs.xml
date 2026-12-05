@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    设计令牌：只在这里声明一次，布局与 drawable 全部用 ?attr 引用。
+    换主题 = 换 values/themes.xml 里的映射，布局零改动。
+-->
+<resources>
+    <attr name="x_bg" format="color" />
+    <attr name="x_bg_deep" format="color" />
+    <attr name="x_surface" format="color" />
+    <attr name="x_surface_2" format="color" />
+    <attr name="x_stroke" format="color" />
+    <attr name="x_text" format="color" />
+    <attr name="x_text_2" format="color" />
+    <attr name="x_text_3" format="color" />
+    <attr name="x_accent" format="color" />
+    <attr name="x_accent_2" format="color" />
+    <attr name="x_accent_deep" format="color" />
+    <!-- 浅色主题上的小号强调文字：用更深的强调色保证对比度 -->
+    <attr name="x_accent_text" format="color" />
+    <attr name="x_chip" format="color" />
+    <attr name="x_btn_text" format="color" />
+    <attr name="x_ripple" format="color" />
+    <attr name="x_hero_a" format="color" />
+    <attr name="x_accent_22" format="color" />
+    <attr name="x_accent_26" format="color" />
+    <attr name="x_accent_34" format="color" />
+    <attr name="x_accent_46" format="color" />
+    <attr name="x_accent_52" format="color" />
+    <attr name="x_meter_in_a" format="color" />
+    <attr name="x_meter_in_b" format="color" />
+    <attr name="x_meter_out_a" format="color" />
+    <attr name="x_meter_out_b" format="color" />
+    <attr name="x_track" format="color" />
+    <attr name="x_control_bg" format="color" />
+    <attr name="x_hero_card" format="color" />
+    <attr name="x_cta_fill" format="color" />
+    <attr name="x_ripple_cta" format="color" />
+    <attr name="x_card_hairline" format="color" />
+    <attr name="x_card_edge" format="color" />
+    <attr name="x_card_gloss_top" format="color" />
+    <attr name="x_card_gloss_bottom" format="color" />
+    <attr name="x_glow_purple" format="color" />
+    <attr name="x_glow_gold" format="color" />
+    <attr name="x_glow_fade" format="color" />
+    <attr name="x_screen_bg" format="reference" />
+    <attr name="x_cta_bg" format="reference" />
+    <attr name="x_card_bg" format="reference" />
+    <attr name="x_card_ripple_bg" format="reference" />
+    <attr name="x_hero_bg" format="reference" />
+    <attr name="x_hero_on_bg" format="reference" />
+    <attr name="x_node_bg" format="reference" />
+    <attr name="x_node_on_bg" format="reference" />
+    <attr name="x_pill_bg" format="reference" />
+    <attr name="x_chip_bg" format="reference" />
+    <attr name="x_icon_btn_bg" format="reference" />
+    <attr name="x_ghost_bg" format="reference" />
+    <attr name="x_meter_in_bg" format="reference" />
+    <attr name="x_meter_out_bg" format="reference" />
+    <attr name="x_header_rule" format="reference" />
+    <attr name="x_cta_running_bg" format="reference" />
+    <attr name="x_cta_text_on" format="color" />
+    <attr name="x_cta_text_off" format="color" />
+    <attr name="x_cta_icon" format="color" />
+    <attr name="x_seek_track" format="reference" />
+    <attr name="x_seek_thumb" format="reference" />
+    <attr name="x_switch_style" format="reference" />
+    <attr name="x_mode_row_bg" format="reference" />
+    <attr name="x_value_bg" format="reference" />
+    <attr name="x_dialog_bg" format="reference" />
+    <attr name="x_sheet_bg" format="reference" />
+    <attr name="x_sheet_item_bg" format="reference" />
+    <attr name="x_sheet_item_on_bg" format="reference" />
+    <attr name="x_import_bg" format="reference" />
+    <attr name="x_script_ico_bg" format="reference" />
+    <attr name="x_grip_bg" format="reference" />
+    <!-- 底部导航：纸条是实色平底，紫色是悬浮胶囊 + 选中玻璃片 -->
+    <attr name="x_nav_bg" format="reference" />
+    <attr name="x_nav_item_on" format="reference" />
+</resources>

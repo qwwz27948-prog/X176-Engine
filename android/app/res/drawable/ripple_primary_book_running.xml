@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 书页工程运行中按钮：加深的工程橙 -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/x_ripple_cta">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/e_cta_running" />
+            <corners android:radius="2dp" />
+        </shape>
+    </item>
+</ripple>

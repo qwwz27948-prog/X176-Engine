@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 模式行前的单选框：未选=空心圈，选中=空心圈 + accent 实心点（View 用 state_selected 驱动） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <size
+                        android:width="18dp"
+                        android:height="18dp" />
+                    <stroke
+                        android:width="1.5dp"
+                        android:color="?attr/x_accent_2" />
+                </shape>
+            </item>
+            <item
+                android:bottom="5dp"
+                android:left="5dp"
+                android:right="5dp"
+                android:top="5dp">
+                <shape android:shape="oval">
+                    <solid android:color="?attr/x_accent_2" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <size
+                android:width="18dp"
+                android:height="18dp" />
+            <stroke
+                android:width="1.5dp"
+                android:color="?attr/x_text_3" />
+        </shape>
+    </item>
+</selector>

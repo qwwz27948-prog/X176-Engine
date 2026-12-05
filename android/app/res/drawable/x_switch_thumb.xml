@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 单一形状：尺寸固定，状态色由 X.Switch 的 thumbTint 着色，避免平台拉伸成椭圆 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#FFFFFFFF" />
+    <size
+        android:width="18dp"
+        android:height="18dp" />
+</shape>

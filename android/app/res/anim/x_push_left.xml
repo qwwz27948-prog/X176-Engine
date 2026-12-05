@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 主页被推走：左移 12dp，透明度 1 → .6 -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="220"
+    android:interpolator="@android:interpolator/decelerate_quint">
+    <translate
+        android:fromXDelta="0"
+        android:toXDelta="-12dp" />
+    <alpha
+        android:fromAlpha="1"
+        android:toAlpha="0.6" />
+</set>

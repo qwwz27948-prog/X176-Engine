@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纸页背景：骨白渐变 + 极细纸纤维 + 极淡青墨 Q 水印 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="?attr/x_bg"
+                android:endColor="?attr/x_bg_deep" />
+        </shape>
+    </item>
+    <item>
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/paper_grain"
+            android:tileMode="repeat" />
+    </item>
+    <item
+        android:width="170dp"
+        android:height="170dp"
+        android:right="6dp"
+        android:bottom="64dp"
+        android:gravity="bottom|right">
+        <bitmap
+            android:gravity="fill"
+            android:src="@drawable/paper_q_teal" />
+    </item>
+</layer-list>

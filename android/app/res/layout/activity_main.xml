@@ -1,0 +1,2032 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    主界面 · v6 三页骨架（主页 / 调参 / 脚本库）。
+    颜色与底板全部走 ?attr/x_*，纸质与紫色共用同一份结构，靠主题令牌区分：
+      纸质 = 直角卡片 + 发丝线 + 实色平底导航 + 顶部 2dp 墨线标记
+      紫色 = 玻璃卡 + 极光底 + 悬浮胶囊导航 + 选中玻璃片
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/x_screen_bg">
+
+    <LinearLayout
+        android:id="@+id/shell"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ══════════ 页面区 ══════════ -->
+        <FrameLayout
+            android:id="@+id/page_host"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- ──────── 01 主页 ──────── -->
+            <ScrollView
+                android:id="@+id/scroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/x_pad_page"
+                    android:paddingTop="@dimen/x_pad_page_top"
+                    android:paddingEnd="@dimen/x_pad_page"
+                    android:paddingBottom="24dp">
+
+                    <!-- 页头 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/header_title"
+                                android:textAppearance="@style/X.Text.Title" />
+
+                            <TextView
+                                android:id="@+id/tv_sub_title"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="5dp"
+                                android:text="@string/header_sub"
+                                android:textAppearance="@style/X.Text.Sub" />
+
+                            <TextView
+                                android:id="@+id/tv_paper_quote"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:text="@string/paper_quote"
+                                android:textColor="?attr/x_text_3"
+                                android:textSize="@dimen/x_ts_display"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_fps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:background="?attr/x_pill_bg"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:paddingStart="8dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="4dp"
+                            android:textColor="?attr/x_text_3"
+                            android:textSize="@dimen/x_ts_pico"
+                            android:visibility="gone" />
+
+                        <ImageView
+                            android:id="@+id/btn_settings"
+                            android:layout_width="@dimen/x_hit_icon"
+                            android:layout_height="@dimen/x_hit_icon"
+                            android:background="?attr/x_icon_btn_bg"
+                            android:clickable="true"
+                            android:contentDescription="@string/settings_title"
+                            android:elevation="@dimen/x_el_3"
+                            android:focusable="true"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_tune"
+                            android:tint="?attr/x_text_2" />
+                    </LinearLayout>
+
+                    <!-- 引擎 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_power"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_engine_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_engine_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="EEL2"
+                            android:textAppearance="@style/X.Text.SecMeta" />
+                    </LinearLayout>
+
+                    <!-- 引擎卡（含点火覆盖层） -->
+                    <FrameLayout
+                        android:id="@+id/hero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_hero_bg"
+                        android:elevation="@dimen/x_el_3">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingStart="@dimen/x_pad_hero"
+                            android:paddingTop="@dimen/x_pad_hero_v"
+                            android:paddingEnd="@dimen/x_pad_hero"
+                            android:paddingBottom="12dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <!-- 电源键：点按启停，长按进入增益微调 -->
+                                <FrameLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:clipChildren="false">
+
+                                    <!-- 尺寸在 fitHoldRing() 里按电源键实测宽高设置，勿用 match_parent -->
+                                    <com.x176.engine.HoldRingView
+                                        android:id="@+id/hold_ring"
+                                        android:layout_width="1dp"
+                                        android:layout_height="1dp"
+                                        android:layout_gravity="center"
+                                        android:importantForAccessibility="no" />
+
+                                    <LinearLayout
+                                        android:id="@+id/btn_toggle"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="48dp"
+                                        android:layout_gravity="center"
+                                        android:background="?attr/x_cta_bg"
+                                        android:clickable="true"
+                                        android:contentDescription="@string/btn_start"
+                                        android:focusable="true"
+                                        android:gravity="center"
+                                        android:orientation="horizontal"
+                                        android:paddingStart="16dp"
+                                        android:paddingEnd="18dp">
+
+                                        <ImageView
+                                            android:id="@+id/btn_toggle_ico"
+                                            android:layout_width="17dp"
+                                            android:layout_height="17dp"
+                                            android:contentDescription="@null"
+                                            android:src="@drawable/ic_power"
+                                            android:tint="?attr/x_cta_icon" />
+
+                                        <TextView
+                                            android:id="@+id/btn_toggle_label"
+                                            android:layout_width="wrap_content"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="8dp"
+                                            android:letterSpacing="0.02"
+                                            android:text="@string/btn_start"
+                                            android:textColor="?attr/x_btn_text"
+                                            android:textSize="@dimen/x_ts_display"
+                                            android:textStyle="bold" />
+                                    </LinearLayout>
+                                </FrameLayout>
+
+                                <!-- v4b：状态名 + 副行（直通 / 停止原因），不再挤一行 -->
+                                <LinearLayout
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="14dp"
+                                    android:layout_weight="1"
+                                    android:orientation="vertical">
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:gravity="center_vertical"
+                                        android:orientation="horizontal">
+
+                                        <View
+                                            android:id="@+id/hero_dot"
+                                            android:layout_width="9dp"
+                                            android:layout_height="9dp"
+                                            android:background="@drawable/x_dot" />
+
+                                        <TextView
+                                            android:id="@+id/tv_hero_status"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginStart="7dp"
+                                            android:layout_weight="1"
+                                            android:ellipsize="end"
+                                            android:includeFontPadding="false"
+                                            android:singleLine="true"
+                                            android:text="@string/engine_idle"
+                                            android:textColor="?attr/x_text"
+                                            android:textSize="@dimen/x_ts_display"
+                                            android:textStyle="bold" />
+                                    </LinearLayout>
+
+                                    <TextView
+                                        android:id="@+id/tv_hero_sub"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="16dp"
+                                        android:layout_marginTop="2dp"
+                                        android:ellipsize="end"
+                                        android:singleLine="true"
+                                        android:textAppearance="@style/X.Text.SecMeta"
+                                        android:visibility="gone" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tv_hero_pill"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="?attr/x_pill_bg"
+                                    android:elevation="@dimen/x_el_1"
+                                    android:ellipsize="end"
+                                    android:letterSpacing="0.06"
+                                    android:maxWidth="118dp"
+                                    android:paddingStart="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:singleLine="true"
+                                    android:text="@string/state_idle"
+                                    android:textColor="?attr/x_accent_text"
+                                    android:textSize="@dimen/x_ts_hint"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+                            <com.x176.engine.EqView
+                                android:id="@+id/eq"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_h_eq"
+                                android:layout_marginStart="1dp"
+                                android:layout_marginTop="14dp"
+                                android:layout_marginEnd="1dp"
+                                android:layout_marginBottom="10dp" />
+
+                            <FrameLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <com.x176.engine.ChainView
+                                    android:id="@+id/chain"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:importantForAccessibility="no" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="?attr/x_node_bg"
+                                        android:letterSpacing="0.02"
+                                        android:paddingStart="8dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="8dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="@string/chain_in"
+                                        android:textColor="?attr/x_text_3"
+                                        android:textSize="@dimen/x_ts_hint" />
+
+                                    <Space
+                                        android:layout_width="0dp"
+                                        android:layout_height="1dp"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_marginEnd="8dp"
+                                        android:layout_weight="1" />
+
+                                    <TextView
+                                        android:id="@+id/node_engine"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="?attr/x_node_bg"
+                                        android:letterSpacing="0.02"
+                                        android:paddingStart="8dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="8dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="@string/chain_engine"
+                                        android:textColor="?attr/x_text_3"
+                                        android:textSize="@dimen/x_ts_hint" />
+
+                                    <Space
+                                        android:layout_width="0dp"
+                                        android:layout_height="1dp"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_marginEnd="8dp"
+                                        android:layout_weight="1" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:background="?attr/x_node_bg"
+                                        android:letterSpacing="0.02"
+                                        android:paddingStart="8dp"
+                                        android:paddingTop="4dp"
+                                        android:paddingEnd="8dp"
+                                        android:paddingBottom="4dp"
+                                        android:text="@string/chain_out"
+                                        android:textColor="?attr/x_text_3"
+                                        android:textSize="@dimen/x_ts_hint" />
+                                </LinearLayout>
+                            </FrameLayout>
+
+                            <!-- 落款：采样率 / 缓冲 / 延迟 / 挂载数 -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/pwr_foot_sr"
+                                    android:textAppearance="@style/X.Text.SecMeta" />
+
+                                <TextView
+                                    android:id="@+id/tv_foot_buf"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:text="@string/pwr_foot_buf"
+                                    android:textAppearance="@style/X.Text.SecMeta" />
+
+                                <TextView
+                                    android:id="@+id/tv_foot_mount"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="10dp"
+                                    android:layout_weight="1"
+                                    android:gravity="end"
+                                    android:textAppearance="@style/X.Text.SecMeta" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <com.x176.engine.IgniteOverlay
+                            android:id="@+id/ignite"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:importantForAccessibility="no" />
+                    </FrameLayout>
+
+                    <!-- 错误态卡（默认隐藏） -->
+                    <LinearLayout
+                        android:id="@+id/card_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/x_gap_card"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="@dimen/x_pad_card_v"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="@dimen/x_pad_card_v"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:letterSpacing="0.06"
+                            android:text="@string/err_title"
+                            android:textColor="@color/x_danger"
+                            android:textSize="@dimen/x_ts_label" />
+
+                        <TextView
+                            android:id="@+id/tv_err_reason"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:textColor="?attr/x_text_2"
+                            android:textSize="@dimen/x_ts_body" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="horizontal">
+
+                            <Button
+                                android:id="@+id/btn_err_retry"
+                                style="@style/X.Widget.Ghost"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:layout_weight="1"
+                                android:text="@string/err_retry" />
+
+                            <Button
+                                android:id="@+id/btn_err_copy"
+                                style="@style/X.Widget.Ghost"
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:text="@string/err_copy" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- 场景预设 chips -->
+                    <HorizontalScrollView
+                        android:id="@+id/chip_scroll"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:clipToPadding="false"
+                        android:overScrollMode="never"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/chip_row"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/chip_call"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:background="?attr/x_chip_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/preset_call"
+                                android:drawableStart="@drawable/x_chip_dot"
+                                android:drawablePadding="7dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:minHeight="@dimen/x_hit_min"
+                                android:paddingStart="16dp"
+                                android:paddingTop="12dp"
+                                android:paddingEnd="16dp"
+                                android:paddingBottom="12dp"
+                                android:text="@string/preset_call"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_meta" />
+
+                            <TextView
+                                android:id="@+id/chip_record"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:background="?attr/x_chip_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/preset_record"
+                                android:drawableStart="@drawable/x_chip_dot"
+                                android:drawablePadding="7dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:minHeight="@dimen/x_hit_min"
+                                android:paddingStart="16dp"
+                                android:paddingTop="12dp"
+                                android:paddingEnd="16dp"
+                                android:paddingBottom="12dp"
+                                android:text="@string/preset_record"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_meta" />
+
+                            <TextView
+                                android:id="@+id/chip_live"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:background="?attr/x_chip_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/preset_live"
+                                android:drawableStart="@drawable/x_chip_dot"
+                                android:drawablePadding="7dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:minHeight="@dimen/x_hit_min"
+                                android:paddingStart="16dp"
+                                android:paddingTop="12dp"
+                                android:paddingEnd="16dp"
+                                android:paddingBottom="12dp"
+                                android:text="@string/preset_live"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_meta" />
+
+                            <TextView
+                                android:id="@+id/chip_quiet"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="8dp"
+                                android:background="?attr/x_chip_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/preset_quiet"
+                                android:drawableStart="@drawable/x_chip_dot"
+                                android:drawablePadding="7dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:minHeight="@dimen/x_hit_min"
+                                android:paddingStart="16dp"
+                                android:paddingTop="12dp"
+                                android:paddingEnd="16dp"
+                                android:paddingBottom="12dp"
+                                android:text="@string/preset_quiet"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_meta" />
+
+                            <TextView
+                                android:id="@+id/chip_custom"
+                                android:layout_width="wrap_content"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:background="?attr/x_chip_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/preset_custom"
+                                android:drawableStart="@drawable/x_chip_dot"
+                                android:drawablePadding="7dp"
+                                android:focusable="true"
+                                android:gravity="center_vertical"
+                                android:paddingStart="16dp"
+                                android:paddingEnd="16dp"
+                                android:text="@string/preset_custom"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_meta" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+
+                    <!-- 电平 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_level"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/section_level"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_level_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="@string/unit_dbfs"
+                            android:textAppearance="@style/X.Text.SecMeta" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/card_level"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="34dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/level_in"
+                                android:textColor="?attr/x_text_2"
+                                android:textSize="@dimen/x_ts_micro" />
+
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/x_h_track"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1">
+
+                                <ProgressBar
+                                    android:id="@+id/pb_in"
+                                    style="?android:attr/progressBarStyleHorizontal"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:max="1000"
+                                    android:progress="0"
+                                    android:progressDrawable="?attr/x_meter_in_bg" />
+
+                                <View
+                                    android:id="@+id/peak_in"
+                                    android:layout_width="@dimen/x_hairline"
+                                    android:layout_height="match_parent"
+                                    android:alpha="0"
+                                    android:background="@color/x_peak_in" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_in_db"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:gravity="end"
+                                android:minWidth="52dp"
+                                android:text="-120 dB"
+                                android:textAppearance="@style/X.Text.Value"
+                                android:textColor="?attr/x_text" />
+                        </LinearLayout>
+
+                        <com.x176.engine.AxisView
+                            android:id="@+id/axis_in"
+                            android:layout_width="match_parent"
+                            android:layout_height="22dp"
+                            android:layout_marginStart="44dp"
+                            android:layout_marginEnd="64dp"
+                            android:importantForAccessibility="no" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="34dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/level_out"
+                                android:textColor="?attr/x_text_2"
+                                android:textSize="@dimen/x_ts_micro" />
+
+                            <FrameLayout
+                                android:layout_width="0dp"
+                                android:layout_height="@dimen/x_h_track"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1">
+
+                                <ProgressBar
+                                    android:id="@+id/pb_out"
+                                    style="?android:attr/progressBarStyleHorizontal"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:max="1000"
+                                    android:progress="0"
+                                    android:progressDrawable="?attr/x_meter_out_bg" />
+
+                                <View
+                                    android:id="@+id/peak_out"
+                                    android:layout_width="@dimen/x_hairline"
+                                    android:layout_height="match_parent"
+                                    android:alpha="0"
+                                    android:background="@color/x_peak_out" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_out_db"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:gravity="end"
+                                android:minWidth="52dp"
+                                android:text="-120 dB"
+                                android:textAppearance="@style/X.Text.Value"
+                                android:textColor="?attr/x_text" />
+                        </LinearLayout>
+
+                        <com.x176.engine.AxisView
+                            android:id="@+id/axis_out"
+                            android:layout_width="match_parent"
+                            android:layout_height="22dp"
+                            android:layout_marginStart="44dp"
+                            android:layout_marginEnd="64dp"
+                            android:importantForAccessibility="no" />
+                    </LinearLayout>
+
+                    <!-- 全局 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_tune"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_global_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_global_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/card_tune"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="8dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="12dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/tune_gain"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="@dimen/x_ts_label" />
+
+                                <TextView
+                                    android:id="@+id/tv_gain"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="?attr/x_value_bg"
+                                    android:paddingStart="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:textAppearance="@style/X.Text.Value" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_gain"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:layout_marginTop="1dp"
+                                android:contentDescription="@string/tune_gain"
+                                android:max="24"
+                                android:progress="3"
+                                android:progressDrawable="?attr/x_seek_track"
+                                android:splitTrack="false"
+                                android:thumb="?attr/x_seek_thumb" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/x_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="4dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/tune_delay"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="@dimen/x_ts_label" />
+
+                                <TextView
+                                    android:id="@+id/tv_delay"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="?attr/x_value_bg"
+                                    android:paddingStart="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:textAppearance="@style/X.Text.Value" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_delay"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:layout_marginTop="1dp"
+                                android:contentDescription="@string/tune_delay"
+                                android:max="300"
+                                android:progress="0"
+                                android:progressDrawable="?attr/x_seek_track"
+                                android:splitTrack="false"
+                                android:thumb="?attr/x_seek_thumb" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/x_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingTop="8dp"
+                            android:paddingBottom="4dp">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/tune_mix"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="@dimen/x_ts_label" />
+
+                                <TextView
+                                    android:id="@+id/tv_mix"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:background="?attr/x_value_bg"
+                                    android:paddingStart="8dp"
+                                    android:paddingTop="4dp"
+                                    android:paddingEnd="8dp"
+                                    android:paddingBottom="4dp"
+                                    android:textAppearance="@style/X.Text.Value" />
+                            </LinearLayout>
+
+                            <SeekBar
+                                android:id="@+id/sb_mix"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:layout_marginTop="1dp"
+                                android:contentDescription="@string/tune_mix"
+                                android:max="100"
+                                android:progress="100"
+                                android:progressDrawable="?attr/x_seek_track"
+                                android:splitTrack="false"
+                                android:thumb="?attr/x_seek_thumb" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/x_divider" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingTop="12dp"
+                            android:paddingBottom="8dp">
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/opt_mute_short"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="@dimen/x_ts_label" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:text="@string/opt_mute_sub"
+                                    android:textColor="?attr/x_text_3"
+                                    android:textSize="@dimen/x_ts_hint" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/cb_mute"
+                                style="?attr/x_switch_style"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true"
+                                android:contentDescription="@string/opt_mute_short"
+                                android:minHeight="@dimen/x_hit_min" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <!-- 会话 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_ledger"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_session_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_session_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+
+                        <TextView
+                            android:id="@+id/tv_live"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:letterSpacing="0.1"
+                            android:text="@string/state_idle"
+                            android:textAppearance="@style/X.Text.Value"
+                            android:textSize="@dimen/x_ts_pico"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/card_diag"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/diag_title"
+                        android:elevation="@dimen/x_el_2"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="12dp"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/diag_title"
+                                android:textAppearance="@style/X.Text.CardTitle" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/diag_chevron"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_chevron"
+                                android:tint="?attr/x_text_3" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tv_stats"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="@style/X.Text.Mono" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="— 脚本参数在调参页 —"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- ──────── 02 调参 ──────── -->
+            <ScrollView
+                android:id="@+id/scroll_tune"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/content_tune"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/x_pad_page"
+                    android:paddingTop="@dimen/x_pad_page_top"
+                    android:paddingEnd="@dimen/x_pad_page"
+                    android:paddingBottom="96dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/page_tune_title"
+                        android:textAppearance="@style/X.Text.Title" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="@string/page_tune_sub"
+                        android:textAppearance="@style/X.Text.Sub" />
+
+                    <!-- 曲线 + 摘要（吸顶块） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="14dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tune_name"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:singleLine="true"
+                                android:text="@string/script_builtin"
+                                android:textColor="?attr/x_text"
+                                android:textSize="@dimen/x_ts_label"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tune_meta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:textAppearance="@style/X.Text.SecMeta" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/tune_cap"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:letterSpacing="0.14"
+                            android:text="@string/tune_curve_cap"
+                            android:textAppearance="@style/X.Text.SecMeta" />
+
+                        <com.x176.engine.TuningCurveView
+                            android:id="@+id/curve"
+                            android:layout_width="match_parent"
+                            android:layout_height="112dp"
+                            android:layout_marginTop="4dp"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/tune_note"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="@string/tune_no_script"
+                            android:textColor="?attr/x_text_3"
+                            android:textSize="@dimen/x_ts_hint" />
+
+                        <Button
+                            android:id="@+id/btn_open_params"
+                            style="@style/X.Widget.Ghost"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/x_h_ghost"
+                            android:layout_marginTop="10dp"
+                            android:text="@string/tune_open_params" />
+
+                        <Button
+                            android:id="@+id/btn_tune_lab"
+                            style="@style/X.Widget.Ghost"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/x_h_ghost"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/tune_lab_open" />
+
+                        <TextView
+                            android:id="@+id/tune_lab_note"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/tune_lab_note"
+                            android:textColor="?attr/x_text_3"
+                            android:textSize="@dimen/x_ts_hint" />
+                    </LinearLayout>
+
+                    <!-- 参数快照：读当前脚本的 EelParams，点一行进面板改 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_code"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_params_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_params_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+
+                        <TextView
+                            android:id="@+id/tv_param_count"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:textAppearance="@style/X.Text.SecMeta" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/param_list"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_card"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="@dimen/x_pad_card"
+                        android:paddingBottom="4dp" />
+
+
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="— 曲线随参数实时重绘 —"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+            </ScrollView>
+
+            <!-- 调参页就地编辑：有改动才出现，保存才回写脚本并重编译 -->
+            <LinearLayout
+                android:id="@+id/tune_action"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginStart="@dimen/x_pad_page"
+                android:layout_marginEnd="@dimen/x_pad_page"
+                android:layout_marginBottom="78dp"
+                android:background="?attr/x_card_bg"
+                android:elevation="@dimen/x_el_2"
+                android:orientation="horizontal"
+                android:padding="10dp"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/btn_tune_revert"
+                    style="@style/X.Widget.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/x_h_ghost"
+                    android:layout_weight="1"
+                    android:text="@string/tune_revert" />
+
+                <Button
+                    android:id="@+id/btn_tune_save"
+                    style="@style/X.Widget.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/x_h_ghost"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- ──────── 03 脚本库 ──────── -->
+            <ScrollView
+                android:id="@+id/scroll_lib"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/content_lib"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="@dimen/x_pad_page"
+                    android:paddingTop="@dimen/x_pad_page_top"
+                    android:paddingEnd="@dimen/x_pad_page"
+                    android:paddingBottom="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/page_lib_title"
+                        android:textAppearance="@style/X.Text.Title" />
+
+                    <TextView
+                        android:id="@+id/lib_sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:text="@string/script_builtin"
+                        android:textAppearance="@style/X.Text.Sub" />
+
+                    <!-- 当前脚本（可展开） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_stack"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_scripts_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_scripts_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/row_script"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_ripple_bg"
+                        android:clickable="true"
+                        android:contentDescription="@string/script_title"
+                        android:elevation="@dimen/x_el_2"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:paddingStart="@dimen/x_pad_row"
+                        android:paddingTop="@dimen/x_pad_row_v"
+                        android:paddingEnd="@dimen/x_pad_row"
+                        android:paddingBottom="@dimen/x_pad_row_v">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="@dimen/x_ico_lg"
+                                android:layout_height="@dimen/x_ico_lg"
+                                android:background="?attr/x_script_ico_bg">
+
+                                <ImageView
+                                    android:id="@+id/script_ico"
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_code"
+                                    android:tint="?attr/x_accent_2" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:text="@string/script_title"
+                                        android:textColor="?attr/x_text_2"
+                                        android:textSize="@dimen/x_ts_body"
+                                        android:textStyle="bold" />
+
+                                    <TextView
+                                        android:id="@+id/tv_script_name"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="8dp"
+                                        android:layout_weight="1"
+                                        android:ellipsize="end"
+                                        android:singleLine="true"
+                                        android:text="@string/script_builtin"
+                                        android:textColor="?attr/x_accent_text"
+                                        android:textSize="@dimen/x_ts_body"
+                                        android:textStyle="bold" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/tv_script_hint"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:ellipsize="end"
+                                    android:singleLine="true"
+                                    android:text="@string/script_hint"
+                                    android:textColor="?attr/x_text_3"
+                                    android:textSize="@dimen/x_ts_hint" />
+                            </LinearLayout>
+
+                            <ImageView
+                                android:id="@+id/script_chevron"
+                                android:layout_width="17dp"
+                                android:layout_height="17dp"
+                                android:layout_marginStart="8dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_chevron"
+                                android:tint="?attr/x_text_3" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/script_empty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/x_dashed"
+                            android:gravity="center_vertical"
+                            android:minHeight="@dimen/x_hit_min"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="8dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/script_empty"
+                                android:textColor="?attr/x_text_3"
+                                android:textSize="@dimen/x_ts_hint" />
+
+                            <ImageView
+                                android:id="@+id/btn_script_import_empty"
+                                android:layout_width="@dimen/x_hit_min"
+                                android:layout_height="@dimen/x_hit_min"
+                                android:background="?attr/x_icon_btn_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/btn_import"
+                                android:padding="12dp"
+                                android:src="@drawable/ic_plus"
+                                android:tint="?attr/x_accent_2" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/script_detail"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_hairline"
+                                android:layout_marginTop="12dp"
+                                android:background="?attr/x_stroke" />
+
+                            <TextView
+                                android:id="@+id/tv_script_line1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:textAppearance="@style/X.Text.Mono" />
+
+                            <TextView
+                                android:id="@+id/tv_script_line2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textAppearance="@style/X.Text.Mono" />
+
+                            <TextView
+                                android:id="@+id/tv_script_line3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textAppearance="@style/X.Text.Mono" />
+
+                            <Button
+                                android:id="@+id/btn_script_change"
+                                style="@style/X.Widget.Ghost"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/x_h_ghost"
+                                android:layout_marginTop="12dp"
+                                android:text="@string/script_change" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_all_scripts"
+                        style="@style/X.Widget.Ghost"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/x_h_ghost"
+                        android:layout_marginTop="10dp"
+                        android:text="@string/lib_all_scripts" />
+
+                    <!-- 操作 -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_code"
+                            android:tint="?attr/x_accent_text" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="@string/sec_actions_cn"
+                            android:textAppearance="@style/X.Text.SecCn" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/sec_actions_en"
+                            android:textAppearance="@style/X.Text.SecEn" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/x_section_line" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/card_actions"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="?attr/x_card_bg"
+                        android:elevation="@dimen/x_el_2"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/btn_import"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/btn_import"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_plus"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/btn_import"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/btn_selftest"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/btn_selftest"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_check"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/btn_selftest"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/btn_save"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/btn_save"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_save"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/btn_save"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/btn_copy"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/btn_copy"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_copy"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/btn_copy"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                android:id="@+id/btn_export"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/action_export_report"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_report"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/action_export_report"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/btn_config"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:background="?attr/x_ghost_bg"
+                                android:clickable="true"
+                                android:contentDescription="@string/config_export"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:minHeight="64dp"
+                                android:orientation="vertical"
+                                android:padding="12dp">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_save"
+                                    android:tint="?attr/x_text_2" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:ellipsize="end"
+                                    android:maxLines="1"
+                                    android:text="@string/config_export"
+                                    android:textColor="?attr/x_text_2"
+                                    android:textSize="12sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="— 按挂载顺序串联处理 —"
+                        android:textColor="?attr/x_text_3"
+                        android:textSize="@dimen/x_ts_hint" />
+                </LinearLayout>
+            </ScrollView>
+        </FrameLayout>
+
+        <!-- ══════════ 底部导航 ══════════ -->
+        <FrameLayout
+            android:id="@+id/nav_bar"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:background="?attr/x_nav_bg"
+            android:elevation="@dimen/x_el_3">
+
+            <LinearLayout
+                android:id="@+id/nav_row"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:id="@+id/nav_home"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_home"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:id="@+id/nav_home_ico"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_home"
+                            android:tint="?attr/x_text_3" />
+
+                        <TextView
+                            android:id="@+id/nav_home_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/nav_home"
+                            android:textAppearance="@style/X.Text.Nav" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/nav_home_mark"
+                        android:layout_width="24dp"
+                        android:layout_height="2dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:background="?attr/x_accent" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_tune"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_tune"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:id="@+id/nav_tune_ico"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_tune"
+                            android:tint="?attr/x_text_3" />
+
+                        <TextView
+                            android:id="@+id/nav_tune_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/nav_tune"
+                            android:textAppearance="@style/X.Text.Nav" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/nav_tune_mark"
+                        android:layout_width="24dp"
+                        android:layout_height="2dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:background="?attr/x_accent" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/nav_lib"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:contentDescription="@string/nav_lib"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:id="@+id/nav_lib_ico"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
+                            android:contentDescription="@null"
+                            android:src="@drawable/ic_stack"
+                            android:tint="?attr/x_text_3" />
+
+                        <TextView
+                            android:id="@+id/nav_lib_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/nav_lib"
+                            android:textAppearance="@style/X.Text.Nav" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/nav_lib_mark"
+                        android:layout_width="24dp"
+                        android:layout_height="2dp"
+                        android:layout_gravity="top|center_horizontal"
+                        android:background="?attr/x_accent" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <!-- 禅模式遮罩：点击退出 -->
+    <View
+        android:id="@+id/zen_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        android:background="?attr/x_bg"
+        android:clickable="true"
+        android:contentDescription="@string/zen_mode"
+        android:focusable="true"
+        android:visibility="gone" />
+
+    <!-- 顶部毛玻璃：只在滚动后出现，不拦触摸 -->
+    <com.x176.engine.HeaderGlassView
+        android:id="@+id/header_glass"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="top"
+        android:elevation="8dp"
+        android:visibility="invisible" />
+</FrameLayout>

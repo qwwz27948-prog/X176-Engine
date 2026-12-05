@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    静态快捷方式：两条都指向 MainActivity（SettingsActivity 未导出，
+    桌面进程无法直接启动），由 MainActivity 读 extra 后自行路由/拉起。
+-->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_power"
+        android:shortcutId="start_engine"
+        android:shortcutLongLabel="@string/sc_start_long"
+        android:shortcutShortLabel="@string/sc_start_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.x176.engine.MainActivity"
+            android:targetPackage="com.x176.engine">
+            <extra
+                android:name="x176_shortcut"
+                android:value="start" />
+        </intent>
+    </shortcut>
+
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_tune"
+        android:shortcutId="open_settings"
+        android:shortcutLongLabel="@string/sc_settings_long"
+        android:shortcutShortLabel="@string/sc_settings_short">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.x176.engine.MainActivity"
+            android:targetPackage="com.x176.engine">
+            <extra
+                android:name="x176_shortcut"
+                android:value="settings" />
+        </intent>
+    </shortcut>
+</shortcuts>

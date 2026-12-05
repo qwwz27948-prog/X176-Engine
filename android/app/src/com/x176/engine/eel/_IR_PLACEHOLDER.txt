@@ -1,0 +1,2 @@
+// 说明：本文件是 Eel2Cpp.java 的续篇素材（追加到类尾），单独保存以免一次编辑过大。
+// 实际内容见 Eel2Cpp.java 中的 translateLibIr / Ir。

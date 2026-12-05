@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ════════════════════════════════════════════════════════════════════
+    X176 设计令牌（唯一来源 · Single Source of Truth）
+    ════════════════════════════════════════════════════════════════════
+    结构：
+      1. 色板       b_* = 夜色紫   c_* = 暮光紫   x_* = 共用层
+      2. 圆角       x_r_*     只有 999 / 28 / 24 / 20 / 17 / 16 / 15 七档
+      3. 间距       x_pad_* / x_gap_*
+      4. 尺寸       x_h_* / x_ico_* / x_hit_*
+      5. 字阶       x_ts_*    只允许这 16 档
+      6. 动效       x_dur_* (integer) / x_ease_* (string，仅作文档)
+    ────────────────────────────────────────────────────────────────────
+    规则：布局里不写裸 #RRGGBB、不写裸 dp；Java 侧一律走 Tokens.java。
+    改这里一处，全站生效。
+-->
+<resources>
+
+    <!-- ══════════ 1. 色板 · 方案 B 夜色紫 ══════════ -->
+    <color name="b_bg">#FF0C0914</color>
+    <color name="b_bg_deep">#FF08050E</color>
+    <color name="b_surface">#FF181620</color>
+    <color name="b_surface_2">#FF211E28</color>
+    <color name="b_stroke">#FF232130</color>
+    <color name="b_text">#FFF5F1FD</color>
+    <color name="b_text_2">#FFB7ADD0</color>
+    <color name="b_text_3">#FF7E7399</color>
+    <color name="b_accent">#FF8B5CF6</color>
+    <color name="b_accent_2">#FFC084FC</color>
+    <color name="b_accent_deep">#FF6D28D9</color>
+    <color name="b_chip">#298B5CF6</color>
+    <color name="b_btn_text">#FFF7F2FF</color>
+    <color name="b_ripple">#388B5CF6</color>
+    <color name="b_hero_a">#1C8B5CF6</color>
+    <color name="b_accent_22">#388B5CF6</color>
+    <color name="b_accent_26">#428B5CF6</color>
+    <color name="b_accent_34">#578B5CF6</color>
+    <color name="b_accent_46">#758B5CF6</color>
+    <color name="b_accent_52">#858B5CF6</color>
+    <color name="b_meter_in_a">#FF6D28D9</color>
+    <color name="b_meter_in_b">#FFA78BFA</color>
+    <color name="b_meter_out_a">#FF8B5CF6</color>
+    <color name="b_meter_out_b">#FFE879F9</color>
+
+    <!-- ══════════ 1. 色板 · 方案 C 暮光紫 ══════════ -->
+    <color name="c_bg">#FF17101F</color>
+    <color name="c_bg_deep">#FF110A17</color>
+    <color name="c_surface">#FF231C2A</color>
+    <color name="c_surface_2">#FF2A2331</color>
+    <color name="c_stroke">#FF2C2635</color>
+    <color name="c_text">#FFF7F0FA</color>
+    <color name="c_text_2">#FFBCAECB</color>
+    <color name="c_text_3">#FF867592</color>
+    <color name="c_accent">#FFC084FC</color>
+    <color name="c_accent_2">#FFF0ABFC</color>
+    <color name="c_accent_deep">#FF9333EA</color>
+    <color name="c_chip">#24C084FC</color>
+    <color name="c_btn_text">#FF1B0F23</color>
+    <color name="c_ripple">#38C084FC</color>
+    <color name="c_hero_a">#1CC084FC</color>
+    <color name="c_accent_22">#38C084FC</color>
+    <color name="c_accent_26">#42C084FC</color>
+    <color name="c_accent_34">#57C084FC</color>
+    <color name="c_accent_46">#75C084FC</color>
+    <color name="c_accent_52">#85C084FC</color>
+    <color name="c_meter_in_a">#FF9333EA</color>
+    <color name="c_meter_in_b">#FFD8B4FE</color>
+    <color name="c_meter_out_a">#FFC026D3</color>
+    <color name="c_meter_out_b">#FFF9A8D4</color>
+
+    <!-- ══════════ 1. 色板 · 方案 E 书页工程（旧书页 + 工程橙） ══════════ -->
+    <color name="e_bg">#FFEDE3CE</color>
+    <color name="e_bg_deep">#FFDCCBB0</color>
+    <color name="e_surface">#FFF6EEDC</color>
+    <color name="e_surface_2">#FFEFE3CC</color>
+    <color name="e_hero_card">#FFF0E5D0</color>
+    <color name="e_stroke">#593C3223</color>
+    <color name="e_text">#FF2B241C</color>
+    <color name="e_text_2">#FF6B5B4A</color>
+    <color name="e_text_3">#FF8A7A63</color>
+    <color name="e_accent">#FFC96442</color>
+    <color name="e_accent_2">#FFD97757</color>
+    <color name="e_accent_deep">#FF9C4A2F</color>
+    <color name="e_chip">#1AC96442</color>
+    <color name="e_btn_text">#FFF7EEDF</color>
+    <color name="e_ripple">#33C96442</color>
+    <color name="e_hero_a">#1FC96442</color>
+    <color name="e_accent_22">#38C96442</color>
+    <color name="e_accent_26">#42C96442</color>
+    <color name="e_accent_34">#57C96442</color>
+    <color name="e_accent_46">#75C96442</color>
+    <color name="e_accent_52">#85C96442</color>
+    <color name="e_meter_in_a">#FF6B5B4A</color>
+    <color name="e_meter_in_b">#FF8A7A63</color>
+    <color name="e_meter_out_a">#FFC96442</color>
+    <color name="e_meter_out_b">#FFDB8A6C</color>
+    <color name="e_cta">#FFC96442</color>
+    <color name="e_cta_running">#FF9C4A2F</color>
+    <color name="e_ripple_cta">#33FFF6E8</color>
+    <color name="e_control">#143C3223</color>
+    <color name="e_track">#2E5C4A32</color>
+    <color name="e_card_hairline">#333C3223</color>
+    <color name="e_card_edge">#1A2C2318</color>
+    <color name="e_gloss_top">#0FFFFFFF</color>
+    <color name="e_gloss_bottom">#00FFFFFF</color>
+    <color name="e_glow">#12C96442</color>
+    <color name="e_glow_fade">#00C96442</color>
+
+    <!-- ══════════ 1. 色板 · 方案 P 纸页（骨白 + 青墨） ══════════ -->
+    <color name="p_bg">#FFF1EEE6</color>
+    <color name="p_bg_deep">#FFE4DFD2</color>
+    <color name="p_surface">#FFFAF7F0</color>
+    <color name="p_surface_2">#FFF3EFE6</color>
+    <color name="p_hero_card">#FFF6F1E7</color>
+    <color name="p_stroke">#57302E28</color>
+    <color name="p_text">#FF22211D</color>
+    <color name="p_text_2">#FF4C4840</color>
+    <color name="p_text_3">#FF736D60</color>
+    <color name="p_accent">#FF56756B</color>
+    <color name="p_accent_2">#FF6F8F83</color>
+    <color name="p_accent_deep">#FF3D564E</color>
+    <color name="p_chip">#1A54736A</color>
+    <color name="p_btn_text">#FFF7F3E9</color>
+    <color name="p_ripple">#3354736A</color>
+    <color name="p_hero_a">#1F54736A</color>
+    <color name="p_accent_22">#3854736A</color>
+    <color name="p_accent_26">#4254736A</color>
+    <color name="p_accent_34">#5754736A</color>
+    <color name="p_accent_46">#7554736A</color>
+    <color name="p_accent_52">#8554736A</color>
+    <color name="p_meter_in_a">#FF4D493F</color>
+    <color name="p_meter_in_b">#FF6E685A</color>
+    <color name="p_meter_out_a">#FF56756B</color>
+    <color name="p_meter_out_b">#FF7E9C91</color>
+    <color name="p_cta">#FF25231D</color>
+    <color name="p_ripple_cta">#33F5EDDD</color>
+    <color name="p_control">#14302E28</color>
+    <color name="p_track">#2E3C4A40</color>
+    <color name="p_card_hairline">#33302E28</color>
+    <color name="p_card_edge">#1A26241D</color>
+    <color name="p_gloss_top">#0FFFFFFF</color>
+    <color name="p_gloss_bottom">#00FFFFFF</color>
+    <color name="p_glow">#1254736A</color>
+    <color name="p_glow_gold">#0F54736A</color>
+    <color name="p_glow_fade">#0054736A</color>
+
+    <!-- ══════════ 1. 色板 · 共用叠加层 ══════════ -->
+    <color name="x_control">#08FFFFFF</color>
+    <color name="x_track">#0EFFFFFF</color>
+    <color name="x_divider">#0DFFFFFF</color>
+    <color name="x_bar_idle">#2EFFFFFF</color>
+    <color name="x_scrim">#9406030E</color>
+    <color name="x_grip">#33FFFFFF</color>
+    <color name="x_white">#FFFFFFFF</color>
+
+    <!-- ══════════ 1. 色板 · 玻璃卡与描边 ══════════ -->
+    <color name="x_hairline">#1FFFFFFF</color>
+    <color name="x_glass_top">#14FFFFFF</color>
+    <color name="x_glass_bottom">#00FFFFFF</color>
+    <color name="x_edge_dark">#33000000</color>
+    <color name="x_peak_in">#66FFFFFF</color>
+    <color name="x_peak_out">#66C084FC</color>
+    <color name="x_danger">#FFFF6B6B</color>
+    <color name="x_danger_bg">#2EFF6B6B</color>
+    <color name="x_warn">#FFFFB020</color>
+    <color name="x_peak_hold">#B3C084FC</color>
+    <color name="x_line">#33FFFFFF</color>
+
+    <!-- ══════════ 1. 色板 · Hero 光晕（紫金混合） ══════════ -->
+    <color name="x_glow_purple">#668B5CF6</color>
+    <color name="x_glow_gold">#4DF5C86B</color>
+    <color name="x_glow_fade">#008B5CF6</color>
+
+    <!-- ══════════ 2. 圆角 ══════════ -->
+    <dimen name="x_pill">999dp</dimen>
+    <dimen name="x_r_hero">28dp</dimen>
+    <dimen name="x_r_card">26dp</dimen>
+    <dimen name="x_r_cta">20dp</dimen>
+    <dimen name="x_r_row">17dp</dimen>
+    <dimen name="x_r_ghost">16dp</dimen>
+    <dimen name="x_r_icon">15dp</dimen>
+    <dimen name="x_r_paper_card">4dp</dimen>
+    <dimen name="x_r_paper_ctrl">2dp</dimen>
+
+    <!-- ══════════ 3. 间距 ══════════ -->
+    <dimen name="x_pad_page">20dp</dimen>
+    <dimen name="x_pad_page_top">14dp</dimen>
+    <dimen name="x_pad_page_top_settings">18dp</dimen>
+    <dimen name="x_pad_page_bottom">44dp</dimen>
+    <dimen name="x_gap_card">12dp</dimen>
+    <dimen name="x_pad_card">16dp</dimen>
+    <dimen name="x_pad_card_v">15dp</dimen>
+    <dimen name="x_pad_row">15dp</dimen>
+    <dimen name="x_pad_row_v">14dp</dimen>
+    <dimen name="x_pad_hero">18dp</dimen>
+    <dimen name="x_pad_hero_v">16dp</dimen>
+    <dimen name="x_pad_sheet_item">12dp</dimen>
+    <dimen name="x_pad_sheet_item_v">11dp</dimen>
+    <!-- 栅格步长：所有纵向堆叠间距只允许 2 的倍数 -->
+    <dimen name="x_step">2dp</dimen>
+
+    <!-- ══════════ 4. 尺寸与命中区（下限 48dp） ══════════ -->
+    <dimen name="x_hit_min">48dp</dimen>
+    <dimen name="x_hit">48dp</dimen>
+    <dimen name="x_hit_icon">48dp</dimen>
+    <dimen name="x_h_cta">56dp</dimen>
+    <dimen name="x_h_ghost">48dp</dimen>
+    <dimen name="x_h_eq">58dp</dimen>
+    <dimen name="x_h_track">9dp</dimen>
+    <dimen name="x_ico_lg">44dp</dimen>
+    <dimen name="x_ico_md">34dp</dimen>
+    <dimen name="x_ico_sheet">38dp</dimen>
+    <dimen name="x_h_import">48dp</dimen>
+    <!-- Hero 径向光晕半径 -->
+    <dimen name="x_glow_r">120dp</dimen>
+
+    <!-- ══════════ 5. 字阶（16 档，不再新增） ══════════ -->
+    <dimen name="x_ts_title">26sp</dimen>
+    <dimen name="x_ts_title_page">24sp</dimen>
+    <dimen name="x_ts_sheet_title">14sp</dimen>
+    <dimen name="x_ts_display">13sp</dimen>
+    <dimen name="x_ts_body">12sp</dimen>
+    <dimen name="x_ts_meta">11sp</dimen>
+    <dimen name="x_ts_micro">10.5sp</dimen>
+    <dimen name="x_ts_pico">9sp</dimen>
+    <dimen name="x_ts_sub">10sp</dimen>
+    <dimen name="x_ts_section">9.5sp</dimen>
+    <dimen name="x_ts_card_title">11sp</dimen>
+    <dimen name="x_ts_label">11.5sp</dimen>
+    <dimen name="x_ts_hint">9.5sp</dimen>
+    <dimen name="x_ts_value">9.5sp</dimen>
+    <dimen name="x_ts_mono">9.8sp</dimen>
+    <dimen name="x_ts_cta">15.5sp</dimen>
+    <dimen name="x_ts_ghost">11.5sp</dimen>
+
+    <!-- ══════════ 层级（elevation 只有这三档） ══════════ -->
+    <dimen name="x_el_1">2dp</dimen>
+    <dimen name="x_el_2">6dp</dimen>
+    <dimen name="x_el_3">12dp</dimen>
+    <dimen name="x_hairline">1dp</dimen>
+
+    <!-- ══════════ 布局约束 ══════════ -->
+    <dimen name="x_content_max">560dp</dimen>
+    <dimen name="x_sheet_max">480dp</dimen>
+
+    <!-- ══════════ 6. 动效 token（毫秒） ══════════ -->
+    <integer name="x_dur_press">96</integer>      <!-- 按下收拢 -->
+    <integer name="x_dur_release">280</integer>   <!-- 抬起回弹（含 1.02 过冲） -->
+    <integer name="x_dur_count">240</integer>     <!-- 数值 count-up -->
+    <integer name="x_dur_stagger">22</integer>    <!-- 卡片入场错峰 -->
+    <integer name="x_dur_enter">480</integer>     <!-- 卡片入场单条时长 -->
+    <integer name="x_dur_pop">320</integer>       <!-- 勾选/圆点弹跳 -->
+    <integer name="x_dur_breathe">4000</integer>  <!-- Hero 呼吸周期 -->
+    <integer name="x_breathe_amp">8</integer>     <!-- 呼吸振幅 % -->
+
+    <!-- 曲线仅作文档；实际插值器在 Motion.java -->
+    <string name="x_ease_soft" translatable="false">cubic-bezier(.3,.8,.2,1)</string>
+    <string name="x_ease_spring" translatable="false">cubic-bezier(.34,1.56,.64,1)</string>
+
+    <!-- ══════════ 交互常量（百分比整数，Java 侧除以 100） ══════════ -->
+    <integer name="x_scale_press_pct">96</integer>
+    <integer name="x_scale_over_pct">102</integer>
+</resources>
