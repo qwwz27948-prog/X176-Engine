@@ -786,7 +786,7 @@ public class MainActivity extends Activity {
             for (java.io.File f : files) {
                 String base = f.getName().substring(0, f.getName().length() - 4);
                 rows.add(new ScriptRow(f, base, metaName(base, base),
-                        metaDesc(base, defaultDesc(f)), false));
+                        metaDesc(base, ScriptFiles.defaultDesc(f)), false));
             }
         }
 
@@ -1245,16 +1245,16 @@ public class MainActivity extends Activity {
                 else findStat.setText(idx + "/" + count);
             }
         });
-        ed.setText(new TextBuffer(readTextFile(r.file)));
+        ed.setText(new TextBuffer(ScriptFiles.readText(r.file)));
         savedRev[0] = ed.revision();
         // 草稿保护：上次存草稿退出的内容还在 → 询问恢复还是丢弃
-        final java.io.File draft = draftFile(r);
+        final java.io.File draft = ScriptFiles.draftFile(getFilesDir(), r.file.getName());
         if (draft.isFile() && draft.length() > 0) {
             new AlertDialog.Builder(this)
                     .setTitle("发现未保存草稿")
                     .setMessage("上次编辑「" + r.name + "」存过草稿未保存。恢复草稿？")
                     .setPositiveButton("恢复草稿", (a, b) -> {
-                        ed.setText(new TextBuffer(readTextFile(draft)));
+                        ed.setText(new TextBuffer(ScriptFiles.readText(draft)));
                         savedRev[0] = -1;   // 草稿必然与盘上文件不一致 → 脏
                     })
                     .setNegativeButton("丢弃草稿", (a, b) -> deleteDraft(r))
@@ -1457,18 +1457,13 @@ public class MainActivity extends Activity {
                 .show();
     }
 
-    /** 编辑器草稿：filesDir/editor-drafts/<脚本文件名>.draft，保存成功或丢弃改动时清除。 */
-    private java.io.File draftFile(ScriptRow r) {
-        return new java.io.File(new java.io.File(getFilesDir(), "editor-drafts"), r.file.getName() + ".draft");
-    }
-
+    /**
+     * 编辑器草稿：filesDir/editor-drafts/&lt;脚本文件名&gt;.draft，保存成功或丢弃改动时清除。
+     * 实际读写见 {@link ScriptFiles}（纯 java.io，可单测）。
+     */
     private void writeDraft(ScriptRow r, String text) {
         try {
-            java.io.File dir = new java.io.File(getFilesDir(), "editor-drafts");
-            if (!dir.isDirectory()) dir.mkdirs();
-            try (java.io.FileOutputStream out = new java.io.FileOutputStream(draftFile(r))) {
-                out.write(text.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            }
+            ScriptFiles.writeDraft(getFilesDir(), r.file.getName(), text);
             toast("草稿已存");
         } catch (Throwable t) {
             toast("草稿保存失败：" + t.getMessage());
@@ -1476,71 +1471,28 @@ public class MainActivity extends Activity {
     }
 
     private void deleteDraft(ScriptRow r) {
-        java.io.File f = draftFile(r);
-        if (f.isFile()) f.delete();
+        ScriptFiles.deleteDraft(getFilesDir(), r.file.getName());
     }
 
-    private static String readTextFile(java.io.File f) {
-        try {
-            byte[] b = new byte[(int) f.length()];
-            try (java.io.FileInputStream in = new java.io.FileInputStream(f)) {
-                int off = 0;
-                while (off < b.length) {
-                    int n = in.read(b, off, b.length - off);
-                    if (n <= 0) break;
-                    off += n;
-                }
-                return new String(b, 0, off, java.nio.charset.StandardCharsets.UTF_8);
-            }
-        } catch (Throwable t) {
-            return "";
-        }
+    /** 脚本元数据文件：scripts/&lt;base&gt;.meta。 */
+    private java.io.File metaFile(String base) {
+        return new java.io.File(ScriptStore.dir(this), base + ".meta");
     }
 
-    private String summary(java.io.File f) {
-        String src = readTextFile(f);
-        int lines = src.isEmpty() ? 0 : src.split("\n", -1).length;
-        return "· " + lines + " 行 · " + Math.max(1, (f.length() + 1023) / 1024) + " KB";
-    }
-
-    /** 脚本元数据：scripts/&lt;base&gt;.meta 两行（名称 / 介绍）。 */
     private String metaName(String base, String fallback) {
-        String[] m = readMeta(base);
-        return m != null && !m[0].isEmpty() ? m[0] : fallback;
+        return ScriptFiles.metaName(metaFile(base), fallback);
     }
 
     private String metaDesc(String base, String fallback) {
-        String[] m = readMeta(base);
-        return m != null && !m[1].isEmpty() ? m[1] : fallback;
-    }
-
-    private String[] readMeta(String base) {
-        java.io.File f = new java.io.File(ScriptStore.dir(this), base + ".meta");
-        if (!f.exists()) return null;
-        String s = readTextFile(f);
-        String[] out = {"", ""};
-        int i = s.indexOf('\n');
-        if (i < 0) {
-            out[0] = s.trim();
-            return out;
-        }
-        out[0] = s.substring(0, i).trim();
-        out[1] = s.substring(i + 1).trim();
-        return out;
+        return ScriptFiles.metaDesc(metaFile(base), fallback);
     }
 
     private void writeMeta(String base, String name, String desc) {
         try {
-            ScriptStore.writeText(new java.io.File(ScriptStore.dir(this), base + ".meta"),
-                    name + "\n" + desc + "\n");
+            ScriptFiles.writeMeta(metaFile(base), name, desc);
         } catch (Throwable t) {
             toast("保存失败：" + t.getMessage());
         }
-    }
-
-    private String defaultDesc(java.io.File f) {
-        long kb = Math.max(1, (f.length() + 1023) / 1024);
-        return "EEL2 脚本 · " + kb + " KB";
     }
 
     private int scriptRes(int idx) {

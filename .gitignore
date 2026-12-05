@@ -9,6 +9,7 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/.github/
 !/CHANGELOG.md
 !/AGENTS.md
 !/NOTICE-*.md
@@ -30,6 +31,9 @@
 
 # ---- 第三方源码：TinyCC（LGPL-2.1 §6 义务，随二进制分发提供源码）----
 !/android/tcc/
+
+# ---- 纯 JVM 单元测试（不依赖 Android，可在 CI 跑）----
+!/android/test/
 
 # ---- 工具链路径示例（local.properties 本身不入库，含本机路径）----
 !/android/local.properties.example

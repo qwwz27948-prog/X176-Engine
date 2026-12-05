@@ -1,0 +1,100 @@
+name: Build (self-hosted)
+
+# 完整构建与发布需要 Windows + Android SDK 35 + NDK r27c，
+# GitHub 托管 runner 不具备这些条件，因此本 workflow 只在
+# 带 [self-hosted, windows, android-sdk] 标签的机器上运行。
+#
+# 触发方式：
+#   - 手工 Run workflow（填 rev）
+#   - 推送 v* 标签（自动构建并创建 Draft Release）
+#
+# 前置条件（在 self-hosted 机器上）：
+#   1. android/local.properties 已按 local.properties.example 配好
+#   2. JDK 17+ / Android SDK 35 / NDK r27c 就位
+#   3. 该仓库的 GITHUB_TOKEN 具备 contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      rev:
+        description: '版本修订号（对应 android/version.json）'
+        required: true
+        default: '132'
+      dev:
+        description: '构建 dev 变体（含 LLVM，体积约 57MB）'
+        type: boolean
+        default: true
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: [self-hosted, windows, android-sdk]
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 解析参数
+        id: p
+        shell: pwsh
+        run: |
+          if ('${{ github.event_name }}' -eq 'push') {
+            $tag = '${{ github.ref_name }}'
+            "rev=$($tag -replace '[^0-9]','')" >> $env:GITHUB_OUTPUT
+            "dev=true" >> $env:GITHUB_OUTPUT
+            "tag=$tag" >> $env:GITHUB_OUTPUT
+          } else {
+            "rev=${{ inputs.rev }}" >> $env:GITHUB_OUTPUT
+            "dev=${{ inputs.dev }}" >> $env:GITHUB_OUTPUT
+            "tag=v1.0.00r${{ inputs.rev }}-dev" >> $env:GITHUB_OUTPUT
+          }
+
+      - name: 单元测试
+        shell: pwsh
+        run: python tools/test/run_unit_tests.py
+
+      - name: 构建 APK
+        shell: pwsh
+        run: |
+          $args = @('-Dev','-Rev','${{ steps.p.outputs.rev }}')
+          if ('${{ steps.p.outputs.dev }}' -ne 'true') { $args = @('-Rev','${{ steps.p.outputs.rev }}') }
+          ./android/build_m2.ps1 @args
+
+      - name: 校验产物
+        shell: pwsh
+        run: |
+          $json = Get-ChildItem android/out/*.build.json | Select-Object -First 1
+          if (-not $json) { throw '没有生成 .build.json' }
+          $meta = Get-Content $json.FullName -Raw | ConvertFrom-Json
+          $apk = Join-Path 'android/out' $meta.apk.file
+          if (-not (Test-Path $apk)) { throw "缺少 APK: $apk" }
+          $actual = (Get-FileHash $apk -Algorithm SHA256).Hash.ToLower()
+          if ($actual -ne $meta.apk.sha256) { throw "APK 与 sidecar 记录的 sha256 不一致" }
+          "APK: $($meta.apk.file)  bytes=$($meta.apk.bytes)  sha256=$actual"
+          "source.digest=$($meta.source.digest)"
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ steps.p.outputs.tag }}
+          path: |
+            android/out/*.apk
+            android/out/*.apk.build.json
+          if-no-files-found: error
+
+      - name: 创建 Draft Release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $apk = (Get-ChildItem android/out/*.apk | Select-Object -First 1).FullName
+          $json = "$apk.build.json"
+          gh release create '${{ steps.p.outputs.tag }}' $apk $json `
+            --draft --title "x1.0.00r${{ steps.p.outputs.rev }}" `
+            --notes "由 self-hosted 构建任务产出，sha256 见 .build.json。"

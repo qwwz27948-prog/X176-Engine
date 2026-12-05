@@ -41,6 +41,11 @@ public class App extends Application {
                 String text = "time    " + new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss",
                         java.util.Locale.US).format(new java.util.Date()) + "\n"
                         + "version " + ver + "\n"
+                        + "device  " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + "\n"
+                        + "android " + android.os.Build.VERSION.RELEASE
+                        + " (API " + android.os.Build.VERSION.SDK_INT + ")\n"
+                        + "abi     " + (android.os.Build.SUPPORTED_ABIS.length > 0
+                                ? android.os.Build.SUPPORTED_ABIS[0] : "?") + "\n"
                         + "thread  " + t.getName() + "\n"
                         + "class   " + e.getClass().getName() + "\n\n"
                         + sw.toString();
