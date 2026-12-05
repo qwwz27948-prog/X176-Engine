@@ -24,6 +24,7 @@
 !/android/app/src-debug/
 !/android/app/native/
 !/android/app/assets/
+!/android/app/res/
 !/android/m1/
 /android/m1/*
 !/android/m1/*.py
