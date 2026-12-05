@@ -7,6 +7,7 @@
 
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/CHANGELOG.md
 !/AGENTS.md
@@ -26,6 +27,16 @@
 /android/m1/*
 !/android/m1/*.py
 !/android/*.ps1
+
+# ---- 第三方源码：TinyCC（LGPL-2.1 §6 义务，随二进制分发提供源码）----
+!/android/tcc/
+
+# ---- 工具链路径示例（local.properties 本身不入库，含本机路径）----
+!/android/local.properties.example
+
+# ---- 许可与声明文件 ----
+!/LICENSE
+!/NOTICE
 
 # ---- EEL 脚本源 ----
 !/eel/
@@ -71,12 +82,14 @@
 *.class
 *.pdb
 *.so
+*.o
+*.a
+*.exe
+*.dll
 *.deb
 *.jar
 *.zip
 *.7z
-*.png
-*.jpg
 *.tif
 *.log
 __pycache__/

@@ -25,19 +25,40 @@ param(
     [ValidateSet('auto', 'off', 'warn', 'fail')][string]$ProvenanceGate = 'auto',
     # Run only the version/provenance check and exit. Used to verify the gate
     # without paying for a full native build.
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    # 工具链路径覆盖（缺省时从 android/local.properties 或环境变量读取）
+    [string]$Jdk = '',
+    [string]$Sdk = '',
+    [string]$Ndk = '',
+    [string]$Py  = ''
 )
 
 $ErrorActionPreference = 'Stop'
 $ProgressPreference    = 'SilentlyContinue'
 
-$jdk   = 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
-$sdk   = Join-Path $env:USERPROFILE 'android-sdk'
+# ---- 工具链路径解析：命令行参数 > local.properties > 环境变量 > 约定默认 ----
+$__props = @{}
+$__lp = Join-Path $PSScriptRoot 'local.properties'
+if (Test-Path $__lp) {
+    Get-Content $__lp | ForEach-Object {
+        if ($_ -match '^\s*([A-Za-z0-9_.]+)\s*=\s*(.+?)\s*$') { $__props[$matches[1]] = $matches[2] }
+    }
+}
+function __pick($cli, $key, $envName, $default) {
+    if ($cli) { return $cli }
+    if ($__props.ContainsKey($key)) { return $__props[$key] }
+    if ($envName) { $v = [Environment]::GetEnvironmentVariable($envName); if ($v) { return $v } }
+    return $default
+}
+
+$jdk   = __pick $Jdk 'jdk.dir' 'X176_JDK' 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
+$sdk   = __pick $Sdk 'sdk.dir' 'ANDROID_SDK_ROOT' (Join-Path $env:USERPROFILE 'android-sdk')
+$ndk   = __pick $Ndk 'ndk.dir' 'ANDROID_NDK_HOME' (Join-Path $sdk 'ndk\android-ndk-r27c')
 $bt    = Join-Path $sdk 'build-tools\35.0.0'
 $aj    = Join-Path $sdk 'platforms\android-35\android.jar'
-$cc    = Join-Path $sdk 'ndk\android-ndk-r27c\toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe'
-$ccC   = Join-Path $sdk 'ndk\android-ndk-r27c\toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
-$strip = Join-Path $sdk 'ndk\android-ndk-r27c\toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-strip.exe'
+$cc    = Join-Path $ndk 'toolchains\llvm\prebuilt\windows-x86_64\bin\clang++.exe'
+$ccC   = Join-Path $ndk 'toolchains\llvm\prebuilt\windows-x86_64\bin\clang.exe'
+$strip = Join-Path $ndk 'toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-strip.exe'
 $env:JAVA_HOME = $jdk
 
 $root   = $PSScriptRoot

@@ -1,0 +1,48 @@
+# 第三方组件与许可声明
+
+本项目（X176-Engine）自身代码采用 MIT 许可，见 [LICENSE](LICENSE)。
+以下第三方组件按各自许可条款分发，本文件保留其归属与许可信息。
+
+---
+
+## TinyCC（libtcc）
+
+- **版本**：见 `android/tcc/VERSION`
+- **来源**：https://github.com/TinyCC/tinycc
+- **许可**：GNU Lesser General Public License v2.1（见 `android/tcc/COPYING`）
+- **本项目用法**：TinyCC 以**静态链接**方式编入 `libx176tcc.so`，用于把用户导入的 EEL 脚本在设备上转译成 C 后即时编译执行（不落盘、不 exec）。
+- **LGPL-2.1 合规措施**：依据 LGPL-2.1 §6，随二进制分发同时提供**完整对应源码**，位于 [`android/tcc/`](android/tcc/)，含构建脚本 `android/tcc/build_tcc.ps1`。任何人可据此重新编译该组件并重新链接。
+- **本项目对 TinyCC 的修改**：见 `android/tcc/` 内源码及构建脚本；如有改动，均在该目录内保留。
+
+> 说明：`android/tcc/RELICENSING` 包含了 TinyCC 上游的重新许可说明。本项目未依赖该文件主张任何额外权利，仍按 LGPL-2.1 履行义务。
+
+## Google Sans
+
+- **版权**：Copyright 2025 The Google Sans Project Authors（https://github.com/googlefonts/googlesans）
+- **许可**：SIL Open Font License 1.1，全文见 `android/app/res/font/OFL-GoogleSans.txt`
+- **文件**：`google_sans_regular.ttf`、`google_sans_medium.ttf`、`google_sans_semibold.ttf`、`google_sans_bold.ttf`
+
+## Lora
+
+- **版权**：Copyright 2011 The Lora Project Authors（https://github.com/cyrealtype/Lora-Cyrillic），with Reserved Font Name "Lora"
+- **许可**：SIL Open Font License 1.1，全文见 `android/app/res/font/OFL-Lora.txt`
+- **文件**：`lora_paper_regular.ttf`、`lora_paper_semibold.ttf`、`lora_paper_bold.ttf`
+- **说明**：本项目使用的字体文件已重命名（`lora_paper_*`），未使用保留字体名 "Lora"，符合 OFL 对保留字体名的要求
+
+## LLVM
+
+- **许可**：Apache License 2.0 WITH LLVM-exception
+- **本项目用法**：仅在 `dev` 构建中随 APK 分发 `libLLVM.so`（约 51MB），用于实验性后端；`release` 构建不包含。
+- **来源**：Android NDK r27c 附带的 LLVM；源码与许可见 https://llvm.org/
+
+## Android SDK / NDK / Build-Tools
+
+不作为本仓库的一部分分发。构建时由使用者自行安装，遵循 Android SDK 许可协议。
+
+## EEL 脚本语法
+
+`eel/` 与 `core/` 下的脚本源基于 ViPER / JamesDSP 生态的 EEL 语法。相关参考实现见 `refs/RootlessJamesDSP/`（未包含在本公开仓库中）。
+
+---
+
+如发现归属或许可信息有误，请提 Issue 指正。

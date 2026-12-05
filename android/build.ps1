@@ -3,11 +3,33 @@
 #   aapt2 -> javac -> d8 -> zipalign -> apksigner
 # usage: powershell -ExecutionPolicy Bypass -File build.ps1
 # ============================================================================
+param(
+    [string]$Jdk = '',
+    [string]$Sdk = '',
+    [string]$Ndk = '',
+    [string]$Py  = ''
+)
+
 $ErrorActionPreference = 'Stop'
 $ProgressPreference    = 'SilentlyContinue'
 
-$jdk = 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
-$sdk = Join-Path $env:USERPROFILE 'android-sdk'
+# ---- 工具链路径解析：命令行参数 > local.properties > 环境变量 > 约定默认 ----
+$__props = @{}
+$__lp = Join-Path $PSScriptRoot 'local.properties'
+if (Test-Path $__lp) {
+    Get-Content $__lp | ForEach-Object {
+        if ($_ -match '^\s*([A-Za-z0-9_.]+)\s*=\s*(.+?)\s*$') { $__props[$matches[1]] = $matches[2] }
+    }
+}
+function __pick($cli, $key, $envName, $default) {
+    if ($cli) { return $cli }
+    if ($__props.ContainsKey($key)) { return $__props[$key] }
+    if ($envName) { $v = [Environment]::GetEnvironmentVariable($envName); if ($v) { return $v } }
+    return $default
+}
+
+$jdk = __pick $Jdk 'jdk.dir' 'X176_JDK' 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
+$sdk = __pick $Sdk 'sdk.dir' 'ANDROID_SDK_ROOT' (Join-Path $env:USERPROFILE 'android-sdk')
 $bt  = Join-Path $sdk 'build-tools\35.0.0'
 $aj  = Join-Path $sdk 'platforms\android-35\android.jar'
 

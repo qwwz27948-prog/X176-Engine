@@ -3,11 +3,33 @@
 #   这一步产出的 Eel2Cpp.class 就是将来打进 APK 的同一份代码
 # 用法：powershell -ExecutionPolicy Bypass -File build_java.ps1
 # ============================================================================
+param(
+    [string]$Jdk = '',
+    [string]$Sdk = '',
+    [string]$Ndk = '',
+    [string]$Py  = ''
+)
+
 $ErrorActionPreference = 'Stop'
 $ProgressPreference    = 'SilentlyContinue'
 
-$jdk  = 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
-$py   = 'C:\Users\Administrator\.workbuddy\binaries\python\versions\3.14.3\python.exe'
+# ---- 工具链路径解析：命令行参数 > local.properties > 环境变量 > 约定默认 ----
+$__props = @{}
+$__lp = Join-Path $PSScriptRoot 'local.properties'
+if (Test-Path $__lp) {
+    Get-Content $__lp | ForEach-Object {
+        if ($_ -match '^\s*([A-Za-z0-9_.]+)\s*=\s*(.+?)\s*$') { $__props[$matches[1]] = $matches[2] }
+    }
+}
+function __pick($cli, $key, $envName, $default) {
+    if ($cli) { return $cli }
+    if ($__props.ContainsKey($key)) { return $__props[$key] }
+    if ($envName) { $v = [Environment]::GetEnvironmentVariable($envName); if ($v) { return $v } }
+    return $default
+}
+
+$jdk  = __pick $Jdk 'jdk.dir' 'X176_JDK' 'C:\Program Files\JetBrains\PyCharm 2026.2.1\jbr'
+$py   = __pick $Py 'python.exe' 'X176_PY' 'python'
 $root = $PSScriptRoot
 $src  = Join-Path $root 'app\src\com\x176\engine\eel\Eel2Cpp.java'
 $cls  = Join-Path $root 'out\java_classes'

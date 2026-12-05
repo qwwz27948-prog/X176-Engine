@@ -1,0 +1,22 @@
+# 文本统一 LF，Windows 脚本保持 CRLF，二进制不做任何转换
+* text=auto eol=lf
+
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.cmdline text eol=crlf
+
+*.png binary
+*.jpg binary
+*.ttf binary
+*.wav binary
+*.zip binary
+*.jar binary
+*.so binary
+*.apk binary
+*.o binary
+*.a binary
+
+# 补丁与生成文件不参与换行归一
+*.pyc -text
+*.patch -text
