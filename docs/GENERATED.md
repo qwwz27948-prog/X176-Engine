@@ -45,9 +45,40 @@
 | `core/hrir/` | HRIR 脉冲响应数据（368 个 .wav）与 `compact.zip`，是运行期读取的数据，不是代码 |
 | `android/app/assets/` | 随包资源，其中 `x176.eel` 与 `eel/` 下的脚本同源 |
 
-## 核对方法
+## 五、构建可复现性现状（2026-12-05 实测）
 
-```powershell
+同一份源码连续构建两次的结果：
+
+| 项 | 首次（r132 发布） | 二次复跑 | 是否一致 |
+|---|---|---|---|
+| `source.digest` | `0e3a336d…`（82 files） | `0e3a336d…`（82 files） | **一致** |
+| APK 字节数 | 57,415,509 | 57,423,841 | 差 8,332 B |
+| APK sha256 | `16ff0248…` | `b695a820…` | **不一致** |
+
+**结论与边界：**
+
+- `source.digest` 可用于证明「源码未被篡改」，这是目前可靠的可追溯手段
+- APK 的 sha256 **不能**用于证明「构建可重现」。差异判断来自 apksigner 签名时间戳与
+  zip 条目 mtime（未做逐字节定位）
+- 当前发布流程的正确姿势：以 `.build.json` 中的 `source.digest` 为源码基线标识，
+  APK 的 sha256 仅用于校验「下载到的文件是否与发布物一致」，不用于跨机器比对
+
+**若要实现 bit-exact 复现**，需要额外做三件事（尚未实施）：
+
+1. 固定签名时间戳（apksigner 支持按固定时间签名）
+2. 统一 zip 条目 mtime（打包前归一化文件时间）
+3. 消除构建目录绝对路径对产物的影响（对齐 SOURCE_DATE_EPOCH 的做法）
+
+## 六、`-NoLlvm` 与 `-Dev` 的关系
+
+- `release` + `-NoLlvm` → 出瘦包（约 2.4 MB，无 `libLLVM.so`）
+- `dev` 构建**强制包含 LLVM**（用于 `backend.bench` 的 AOT/TCC 机器码对照），
+  此时 `-NoLlvm` 不生效
+- `.build.json` 的 `flags` 记录的是**实际生效**状态：`noLlvm = -not llvmUsed`
+
+## 七、核对方法
+
+```ps1
 # 查看某次构建记录的源码摘要与工具链
 cat android/out/x176-dev-x1.0.00r132.apk.build.json
 

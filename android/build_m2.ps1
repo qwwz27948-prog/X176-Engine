@@ -408,7 +408,9 @@ $buildInfo = [ordered]@{
         jdk = (Split-Path $jdk -Leaf); ndk = 'r27c'; buildTools = '35.0.0'
         minSdk = $minSdk; targetSdk = $tgtSdk
     }
-    flags       = [ordered]@{ dev = [bool]$Dev; llvm = [bool]$llvmUsed; noLlvm = [bool]$NoLlvm }
+    # 记录**实际生效**的后端状态：noLlvm 表示 LLVM 确实未进包，
+    # 而不是「用户传了 -NoLlvm」（-Dev 与 -NoLlvm 同时给时，dev 优先，仍带 LLVM）
+    flags       = [ordered]@{ dev = [bool]$Dev; llvm = [bool]$llvmUsed; noLlvm = [bool](-not $llvmUsed) }
     changelog   = [ordered]@{ section = $clTag; present = [bool]$changelogPresent; heading = $changelogHeading }
     vcs         = [ordered]@{
         kind = 'none'; commit = $null
